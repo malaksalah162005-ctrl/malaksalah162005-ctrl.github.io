@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="Malak SalahElddin Ahmed, Back-End .NET Developer">
+<meta property="og:description" content="ASP.NET Core APIs end to end, from database schema to production.">
+<meta property="og:type" content="website">
+<title>Malak SalahElddin Ahmed</title>
+<meta name="description" content="Back-End .NET Developer building ASP.NET Core APIs end to end, from database schema to production.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a personal website, calm and technical
+   IDEA an API's request pipeline: the page shows how a request moves through the layers she builds
+   PICTURE a live stack of six layers with a token carrying a request down and the response back up
+   COLOUR white ground, near-black ink, one mint field (#b8f5d0); at night black ground with mint ink
+   TYPE Space Grotesk 700 + Inter
+   LAYOUT laptop: mint half with name and actions, white half with the pipeline; phone: name, pipeline, actions */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0b0b);--ink:light-dark(#0b0b0b,#f0f0f0);--muted:light-dark(#4a4a4a,#a8a8a8);--line:light-dark(#e2e2e2,#2a2a2a);--soft:light-dark(#f5f5f5,#151515);--field:light-dark(#b8f5d0,#0b0b0b);--fink:light-dark(#0b0b0b,#b8f5d0);--accent:light-dark(#05703d,#b8f5d0);--chip:light-dark(#effcf4,#12201a);--pic:light-dark(#ffffff,#121212)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin-inline:auto}
+.gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(48px,6vw,88px)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
+.nav .wrap{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap}
+.brand{font:700 18px "Space Grotesk",Inter,sans-serif;text-decoration:none;margin-right:auto}
+.links{display:flex;gap:22px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.links a{text-decoration:none;color:var(--muted);font-weight:500;font-size:15px;padding-block:10px}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid currentColor;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
+.btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.solid:hover{background:transparent;color:var(--ink)}
+.btn.line:hover{background:var(--fink);color:var(--field)}
+.btn:focus-visible,.links a:focus-visible,.proj a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr)}
+.heroText{background:var(--field);color:var(--fink);padding-block:clamp(40px,6vw,80px);display:flex;flex-direction:column;justify-content:center;gap:22px}
+.heroText h1{font-size:clamp(44px,6.2vw,76px)}
+.role{font:600 clamp(20px,2.2vw,26px)/1.2 "Space Grotesk",Inter,sans-serif}
+.lead{font-size:17px;max-width:34em}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.heroText .btn.solid{background:var(--fink);color:var(--field);border-color:var(--fink)}
+.heroText .btn.solid:hover{background:transparent;color:var(--fink)}
+.where{font-size:15px}
+.heroPic{background:var(--pic);padding-block:clamp(32px,4vw,64px);display:flex;flex-direction:column;gap:16px;justify-content:center}
+.heroPic h2{font-size:22px}
+.status{font:500 14px/1.4 ui-monospace,"Cascadia Code",Consolas,monospace;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:62px;display:flex;gap:10px;align-items:flex-start}
+.dir{flex:none;font-weight:700;color:var(--accent)}
+.pipe{position:relative;display:grid;gap:10px;padding-left:44px;list-style:none;margin:0}
+.pipe::before{content:"";position:absolute;left:17px;top:22px;bottom:22px;width:2px;background:var(--line)}
+.layer{position:relative;border:1px solid var(--line);border-radius:12px;padding:10px 16px;background:var(--bg);display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 16px;align-items:baseline;transition:background .25s,border-color .25s}
+.layer::before{content:"";position:absolute;left:-32px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--bg);border:2px solid var(--line)}
+.layer b{font:700 16px "Space Grotesk",Inter,sans-serif}
+.layer span{color:var(--muted);font-size:14px}
+.layer.on{background:var(--field);border-color:var(--fink);color:var(--fink)}
+.layer.on span{color:var(--fink)}
+.token{position:absolute;left:10px;top:0;width:16px;height:16px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 4px var(--field);transition:top .45s ease}
+.stats{border-bottom:1px solid var(--line);padding-block:clamp(28px,4vw,44px)}
+.stats .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:20px 32px}
+.stat strong{display:block;font:700 clamp(40px,4.4vw,56px)/1 "Space Grotesk",Inter,sans-serif}
+.stat span{color:var(--muted);font-size:15px}
+.head{display:grid;gap:10px;margin-bottom:clamp(24px,3vw,40px);max-width:46em}
+.head h2{font-size:clamp(32px,4vw,46px)}
+.head p{color:var(--muted);font-size:17px}
+.job{display:grid;grid-template-columns:minmax(0,1fr);gap:20px 48px;border-top:2px solid var(--ink);padding-top:24px}
+.job h3{font-size:26px}
+.meta{color:var(--muted);font-size:15px;margin-top:6px}
+.note{margin-top:16px;font-size:14px;color:var(--muted);border-left:3px solid var(--field);padding-left:12px}
+ul.pts{margin:0;padding-left:20px;display:grid;gap:10px}
+ul.pts li::marker{color:var(--accent)}
+.projects{display:grid;gap:0}
+.proj{display:grid;grid-template-columns:minmax(0,1fr);gap:16px 40px;padding-block:28px;border-top:1px solid var(--line)}
+.proj:first-child{border-top:2px solid var(--ink)}
+.proj h3{font-size:24px}
+.proj .gh{display:inline-block;margin-top:10px;font-weight:600;font-size:15px;color:var(--accent);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.fig strong{display:block;font:700 clamp(44px,5vw,64px)/1 "Space Grotesk",Inter,sans-serif}
+.fig span{color:var(--muted);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding:0;list-style:none}
+.chips li{font-size:13.5px;padding:4px 10px;border-radius:999px;background:var(--chip);border:1px solid var(--line);white-space:nowrap}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:28px 40px}
+.skills h3{font-size:19px}
+.edu{display:grid;grid-template-columns:minmax(0,1fr);gap:32px 48px}
+.edu h3{font-size:20px;margin-bottom:8px}
+.row{display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;padding-block:12px;border-top:1px solid var(--line)}
+.row time{color:var(--muted);white-space:nowrap;font-size:15px}
+.contact{background:var(--field);color:var(--fink)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:24px 48px;align-items:end}
+.contact h2{font-size:clamp(34px,4.6vw,56px)}
+.contact p{font-size:17px;margin-top:14px;max-width:32em}
+.mail{font:600 clamp(18px,2vw,22px) "Space Grotesk",Inter,sans-serif;overflow-wrap:anywhere}
+.contact .btn.solid{background:var(--fink);color:var(--field);border-color:var(--fink)}
+.contact .btn.solid:hover{background:transparent;color:var(--fink)}
+footer{padding-block:20px;color:var(--muted);font-size:14px}
+@media(min-width:760px){.job{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.proj{grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) minmax(0,.7fr)}.edu{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.contact .wrap{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
+@media(min-width:960px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(calc(100svh - 66px),860px)}.heroText{padding-right:clamp(32px,4vw,64px)}.heroPic{padding-left:clamp(32px,4vw,64px)}}
+@media(max-width:520px){.layer{grid-template-columns:minmax(0,1fr)}.pipe{padding-left:36px}.pipe::before{left:13px}.layer::before{left:-28px}.token{left:6px}.links{gap:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.token,.layer,.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="nav gut">
+  <div class="wrap">
+    <a class="brand" href="#top">Malak SalahElddin</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn solid" href="Malak_SalahElddin_Ahmed_CV.pdf" target="_blank" rel="noopener">Download CV</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="heroText gut">
+    <h1>Malak SalahElddin Ahmed</h1>
+    <p class="role">Back-End .NET Developer</p>
+    <p class="lead">I build ASP.NET Core back ends end to end, from the database schema to production. As a Software Engineer Intern at Rowad Modern Engineering, I am the sole developer of an internal travel management system that is live in production.</p>
+    <div class="actions">
+      <a class="btn solid" href="#projects">See my work</a>
+      <a class="btn line" href="https://github.com/malaksalah162005-ctrl">GitHub</a>
+      <a class="btn line" href="https://linkedin.com/in/malak-salahelddin-1070a42b5">LinkedIn</a>
+    </div>
+    <p class="where">Based in Cairo, Egypt, and open to roles in Egypt and abroad.</p>
+  </div>
+  <div class="heroPic gut" aria-label="How a request moves through the layers of my APIs">
+    <h2>How a request moves through my APIs</h2>
+    <div class="status" aria-live="off"><span class="dir" id="dir">→</span><span id="msg">GET /api/products?brandId=2&amp;sort=priceAsc</span></div>
+    <div class="pipe" id="pipe" role="list">
+      <div class="layer" role="listitem"><b>Client</b><span>React, Vite, Android (Capacitor)</span></div>
+      <div class="layer" role="listitem"><b>Edge</b><span>HTTPS, JWT and SSO, rate limiting</span></div>
+      <div class="layer" role="listitem"><b>API</b><span>ASP.NET Core controllers, Swagger</span></div>
+      <div class="layer" role="listitem"><b>Application</b><span>Services, validation, workflows</span></div>
+      <div class="layer" role="listitem"><b>Infrastructure</b><span>EF Core, repositories, Unit of Work</span></div>
+      <div class="layer" role="listitem"><b>Data</b><span>PostgreSQL, SQL Server, Redis</span></div>
+      <div class="token" id="token" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<section class="stats gut" aria-label="At a glance">
+  <div class="wrap">
+    <div class="stat"><strong>159</strong><span>REST endpoints running in production</span></div>
+    <div class="stat"><strong>Solo</strong><span>developer of a company system as an intern</span></div>
+    <div class="stat"><strong>3</strong><span>open-source .NET projects on GitHub</span></div>
+    <div class="stat"><strong>3.5</strong><span>GPA in Computer Science &amp; AI</span></div>
+  </div>
+</section>
+
+<section class="band gut" id="experience">
+  <div class="wrap">
+    <div class="head">
+      <h2>Experience</h2>
+      <p>Building and running a real system for a real company, from the first migration to production.</p>
+    </div>
+    <article class="job">
+      <div>
+        <h3>Software Engineer Intern</h3>
+        <p class="meta">Rowad Modern Engineering<br>September 2026 to present, on-site</p>
+        <p class="note">The source code is confidential, so there is no public link. I am happy to walk through the architecture in an interview.</p>
+      </div>
+      <ul class="pts">
+        <li>Sole developer of an internal Travel Management System live in production, built on ASP.NET Core (.NET 10), PostgreSQL and React, with 159 REST endpoints, 39 entities and 68 EF Core migrations.</li>
+        <li>Implemented a multi-stage approval workflow (costing, business-unit, country and C-level approval, then booking) across 10+ roles, with permission-based RBAC, expenses and multi-currency budgets.</li>
+        <li>Integrated company SSO (JWKS token validation, a revocation webhook and auto-provisioning) alongside JWT auth, with login throttling, rate limiting, upload validation and CSP/HSTS headers.</li>
+        <li>Shipped with a 470+ test xUnit suite, including integration tests on WebApplicationFactory and Testcontainers (PostgreSQL), plus 110 React tests; set up Docker Compose environments.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="band gut" id="projects" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <h2>Projects</h2>
+      <p>Three full applications, each with its code on GitHub.</p>
+    </div>
+    <div class="projects">
+      <article class="proj">
+        <div><h3>ATELIER</h3><p class="meta">Full-stack e-commerce platform<br>Route Academy capstone, June to August 2026</p><a class="gh" href="https://github.com/malaksalah162005-ctrl/ECommerce_Atelier">View on GitHub</a></div>
+        <div>
+          <ul class="pts">
+            <li>Clean Architecture ASP.NET Core 9 Web API and React storefront, with Specification-based search, filtering, sorting and pagination.</li>
+            <li>Baskets stored in Redis and catalog responses cached by a custom action filter; Stripe payment intents with a signature-verified webhook.</li>
+          </ul>
+          <ul class="chips"><li>ASP.NET Core 9</li><li>EF Core</li><li>SQL Server</li><li>Redis</li><li>JWT</li><li>Identity</li><li>Stripe</li><li>React</li><li>Tailwind CSS</li></ul>
+        </div>
+        <div class="fig"><strong>19</strong><span>REST endpoints across 5 controllers</span></div>
+      </article>
+      <article class="proj">
+        <div><h3>Eventra</h3><p class="meta">Event management and ticketing<br>University project, January to April 2026</p><a class="gh" href="https://github.com/malaksalah162005-ctrl/Eventra-1">View on GitHub</a></div>
+        <div>
+          <ul class="pts">
+            <li>Backend Lead in a 6-student team for a Software Engineering course, owning API design and delivery.</li>
+            <li>JWT and BCrypt auth with role-based access for admins, organizers and participants; real-time notifications over SignalR, QR ticket check-in and per-event sales analytics.</li>
+          </ul>
+          <ul class="chips"><li>ASP.NET Core 8</li><li>EF Core</li><li>SQL Server</li><li>SignalR</li><li>JWT</li><li>BCrypt</li><li>React</li></ul>
+        </div>
+        <div class="fig"><strong>46</strong><span>REST endpoints over 11 entities</span></div>
+      </article>
+      <article class="proj">
+        <div><h3>Gym Management System</h3><p class="meta">Members, trainers, sessions and bookings<br>Route Academy project, May to July 2026</p><a class="gh" href="https://github.com/malaksalah162005-ctrl/GymManagement_Final">View on GitHub</a></div>
+        <div>
+          <ul class="pts">
+            <li>ASP.NET Core MVC app on a 3-layer N-Tier architecture with Repository and Unit of Work, EF Core migrations and JSON data seeding.</li>
+            <li>Booking rules enforced in the service layer: session capacity, active membership and no duplicate bookings; Identity with account lockout.</li>
+          </ul>
+          <ul class="chips"><li>ASP.NET Core MVC</li><li>EF Core</li><li>SQL Server</li><li>Identity</li><li>AutoMapper</li><li>Razor</li><li>Bootstrap</li></ul>
+        </div>
+        <div class="fig"><strong>8</strong><span>entities with service-layer business rules</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band gut" id="skills" style="background:var(--soft)">
+  <div class="wrap">
+    <div class="head"><h2>Skills</h2><p>The tools I use to take an API from design to deployment.</p></div>
+    <div class="skills" id="skillGrid"></div>
+  </div>
+</section>
+
+<section class="band gut" id="education">
+  <div class="wrap edu">
+    <div>
+      <div class="head" style="margin-bottom:16px"><h2>Education</h2></div>
+      <h3>Helwan University</h3>
+      <p>B.Sc. in Computer Science &amp; AI, Information Systems major</p>
+      <p class="meta">2023 to 2027 (expected), GPA 3.5 / 4.0 (Excellent)</p>
+    </div>
+    <div>
+      <div class="head" style="margin-bottom:16px"><h2>Training</h2></div>
+      <div class="row"><span><b>Backend .NET Diploma</b>, Route Academy</span><time>Nov 2025 – Aug 2026</time></div>
+      <div class="row"><span><b>Software Development Diploma (DEPI)</b>, Ministry of Communications &amp; IT</span><time>Nov 2025 – Jun 2026</time></div>
+      <div class="row"><span><b>Web Development Fundamentals</b>, Sprints</span><time>Aug 2025 – Oct 2025</time></div>
+      <div class="row"><span><b>Languages</b>: Arabic (native), English (fluent)</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band gut contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Hiring a back-end .NET developer?</h2>
+      <p>I am open to back-end roles in Egypt and abroad. The quickest way to reach me is email.</p>
+    </div>
+    <div class="actions" style="flex-direction:column;align-items:flex-start;gap:16px">
+      <a class="mail" href="mailto:malaksalah162005@gmail.com">malaksalah162005@gmail.com</a>
+      <div class="actions">
+        <a class="btn solid" href="Malak_SalahElddin_Ahmed_CV.pdf" target="_blank" rel="noopener">Download CV</a>
+        <a class="btn line" href="https://linkedin.com/in/malak-salahelddin-1070a42b5">LinkedIn</a>
+        <a class="btn line" href="https://github.com/malaksalah162005-ctrl">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="gut"><div class="wrap">© 2026 Malak SalahElddin Ahmed</div></footer>
+
+<script>
+{
+  const skills = [
+    ['Back end', ['ASP.NET Core Web API', 'ASP.NET Core MVC', 'EF Core', 'LINQ', 'SignalR', 'REST APIs']],
+    ['Databases & caching', ['PostgreSQL', 'SQL Server', 'Redis', 'EF Core migrations', 'Database design']],
+    ['Architecture', ['Clean Architecture', 'N-Tier', 'Repository', 'Unit of Work', 'Specification pattern', 'Dependency injection']],
+    ['Auth & security', ['JWT', 'SSO', 'ASP.NET Core Identity', 'RBAC', 'BCrypt', 'Rate limiting']],
+    ['Testing & DevOps', ['xUnit', 'Integration testing', 'Testcontainers', 'Docker Compose', 'nginx']],
+    ['Front end', ['React', 'Vite', 'Tailwind CSS', 'Razor', 'Bootstrap', 'HTML', 'CSS']],
+    ['Languages', ['C#', 'C++', 'Python', 'SQL', 'JavaScript']],
+    ['Tools', ['Git', 'GitHub', 'Visual Studio', 'VS Code', 'Postman', 'Swagger', 'AutoMapper', 'Stripe']]
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  document.getElementById('skillGrid').innerHTML = skills.map(([h, list]) =>
+    `<div><h3>${esc(h)}</h3><ul class="chips">${list.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+
+  const steps = [
+    [0, '→', 'GET /api/products?brandId=2&sort=priceAsc'],
+    [1, '→', 'Bearer token validated, rate limit checked'],
+    [2, '→', 'ProductsController.GetAll(), cache miss in Redis'],
+    [3, '→', 'ProductService builds the filter specification'],
+    [4, '→', 'Generic repository turns it into one EF Core query'],
+    [5, '→', 'SQL Server returns page 1 of the catalog'],
+    [4, '←', 'Entities mapped to DTOs with AutoMapper'],
+    [2, '←', 'Response cached in Redis for 90 seconds'],
+    [0, '←', '200 OK with paginated JSON']
+  ];
+  const pipe = document.getElementById('pipe');
+  const layers = [...pipe.querySelectorAll('.layer')];
+  const token = document.getElementById('token');
+  const dir = document.getElementById('dir');
+  const msg = document.getElementById('msg');
+  let i = 0;
+  const show = n => {
+    const [li, d, text] = steps[n];
+    layers.forEach((el, k) => el.classList.toggle('on', k === li));
+    const el = layers[li];
+    token.style.top = (el.offsetTop + el.offsetHeight / 2 - 8) + 'px';
+    dir.textContent = d;
+    msg.textContent = text;
+  };
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  show(still ? 2 : 0);
+  const ro = new ResizeObserver(() => show(still ? 2 : i));
+  ro.observe(pipe);
+  if (!still) setInterval(() => { i = (i + 1) % steps.length; show(i); }, 1500);
+}
+</script>
+</body>
+</html>
