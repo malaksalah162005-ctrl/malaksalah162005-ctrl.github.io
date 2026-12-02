@@ -7,8 +7,8 @@
 <meta name="description" content="Backend Engineer specialising in ASP.NET Core and system architecture. Sole developer of a production travel management platform on .NET 10, PostgreSQL and React.">
 <meta name="author" content="Malak SalahElddin Ahmed">
 <link rel="canonical" href="https://malaksalah162005-ctrl.github.io/">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F7F8FA">
+<meta name="color-scheme" content="light">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -28,323 +28,499 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Malak SalahElddin Ahmed","jobTitle":"Backend Engineer (.NET)","url":"https://malaksalah162005-ctrl.github.io/","email":"mailto:malaksalah162005@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Cairo","addressCountry":"EG"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Helwan University"},"worksFor":{"@type":"Organization","name":"Rowad Modern Engineering"},"knowsAbout":["ASP.NET Core","C#","Entity Framework Core","PostgreSQL","SQL Server","Redis","REST APIs","Clean Architecture","JWT","OpenID Connect","RBAC","xUnit"],"sameAs":["https://github.com/malaksalah162005-ctrl","https://linkedin.com/in/malak-salahelddin-1070a42b5"]}
 </script>
+<script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: a senior engineer's portfolio, calm, exact and technical
-   IDEA a system's spec sheet: every claim reads like documentation, backed by real numbers from the code
-   PICTURE the production spec card in the hero, then architecture, pipeline, auth and workflow diagrams drawn from the real projects
-   COLOUR white paper, graphite ink, one signature mint (#b8f5d0) with deep green text; at night graphite with mint ink
-   TYPE Space Grotesk 700 for headings + Inter for text
-   LAYOUT laptop: name and actions left, production spec card right; phone: name, actions, spec card, then sections stacked */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0d10);--surface:light-dark(#f4f6f5,#11151a);--card:light-dark(#ffffff,#151a20);--ink:light-dark(#0e1116,#e8ecef);--muted:light-dark(#4a545e,#a2acb6);--line:light-dark(#e1e6e3,#262d35);--mint:#b8f5d0;--mintSoft:light-dark(#ebfbf1,#10231a);--accent:light-dark(#0b6b3a,#9ff0c0);--onMint:#0e1116;--shadow:light-dark(0 1px 2px rgba(14,17,22,.05),0 1px 2px rgba(0,0,0,.4));--lift:light-dark(0 18px 40px -22px rgba(14,17,22,.28),0 18px 40px -22px rgba(0,0,0,.75));--r-lg:16px;--r-md:12px;--r-sm:9px;--ease:cubic-bezier(.2,.7,.2,1)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+/* VOICE work: a premium, light-first engineering portfolio for technical recruiters and engineering managers
+   IDEA an architecture review deck: a spec sheet up front, the request path drawn as a signature diagram, every claim backed by numbers from the code
+   PICTURE the production spec card in the hero and the five-stage request lifecycle with flowing data on a navy band
+   COLOUR #F7F8FA ground, white surfaces, #E9EEF4 soft bands, navy #172B4D ink and selected bands, teal #159A83 for accents only
+   TYPE Space Grotesk 600-700 for display + Inter for text
+   LAYOUT laptop: name, promise and actions left, spec card right; phone: name, actions, spec card, then each section stacked with its own mobile rhythm */
+
+/* ---------- design tokens ---------- */
+:root{color-scheme:light;
+--bg:#F7F8FA;--surface:#FFFFFF;--soft:#E9EEF4;--ink:#172B4D;--muted:#5E6E84;--muted-2:#55657A;--navy:#172B4D;--slate:#263B5A;--navy-2:#13233F;--teal:#159A83;--teal-ink:#0E7563;--teal-btn:#0F7F6B;--teal-light:#6FD8C3;--teal-tint:#E3F4F0;--line:#DCE3EA;--line-navy:rgba(255,255,255,.12);--on-navy:#E8EEF6;--on-navy-2:#B4C2D6;
+--r-lg:18px;--r-md:12px;--r-sm:9px;--r-pill:999px;
+--sh-1:0 1px 2px rgba(23,43,77,.06),0 1px 1px rgba(23,43,77,.04);--sh-2:0 18px 40px -22px rgba(23,43,77,.35);--sh-3:0 30px 60px -30px rgba(23,43,77,.45);
+--ease:cubic-bezier(.2,.7,.2,1);--max:1180px;--gut:max(5vw,16px,env(safe-area-inset-left,0px));--gut-r:max(5vw,16px,env(safe-area-inset-right,0px))}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
-h1,h2,h3,h4{font-family:"Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
-p{margin:0}
-ul,ol{margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:60}
+h1,h2,h3,h4{font-family:"Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0;color:inherit}
+p,ul,ol,dl{margin:0}
 a{color:inherit}
 code{font-family:ui-monospace,"Cascadia Code","SF Mono",Consolas,monospace;font-size:.92em}
-.wrap{max-width:1180px;margin-inline:auto}
-.gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.band{padding-block:clamp(56px,7vw,104px)}
-.tint{background:var(--surface);border-block:1px solid var(--line)}
-.skip{position:absolute;left:12px;top:-60px;z-index:70;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px;font-weight:600}
+.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ic.fill{fill:currentColor;stroke:none}
+.wrap{max-width:var(--max);margin-inline:auto}
+.gut{padding-left:var(--gut);padding-right:var(--gut-r)}
+.band{padding-block:clamp(64px,8vw,112px)}
+.soft{background:var(--soft)}
+.white{background:var(--surface)}
+.navy{background:var(--navy);color:var(--on-navy)}
+.skip{position:absolute;left:12px;top:-60px;z-index:70;background:var(--ink);color:#fff;padding:10px 14px;border-radius:8px;font-weight:600}
 .skip:focus{top:12px}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
 
-/* header */
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
-.top.scrolled{border-bottom-color:var(--line);box-shadow:0 10px 30px -24px rgba(14,17,22,.45)}
-.top .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+/* ---------- section heads ---------- */
+.head{display:grid;gap:14px;margin-bottom:clamp(32px,4vw,52px);max-width:46em}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--teal-ink)}
+.kicker::before{content:"";width:22px;height:2px;border-radius:2px;background:var(--teal)}
+.navy .kicker{color:var(--teal-light)}
+.navy .kicker::before{background:var(--teal-light)}
+.head h2{font-size:clamp(32px,3.8vw,48px)}
+.head p{color:var(--muted);font-size:18px;line-height:1.55}
+.navy .head p{color:var(--on-navy-2)}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(255,255,255,.9);backdrop-filter:saturate(1.6) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
+.top.scrolled{border-bottom-color:var(--line);box-shadow:0 12px 32px -28px rgba(23,43,77,.5)}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 17px "Space Grotesk",Inter,sans-serif;margin-right:auto;white-space:nowrap}
-.mono-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--mint);color:var(--onMint);font:700 14px "Space Grotesk",Inter,sans-serif}
-.menu{display:flex;align-items:center;gap:4px;list-style:none;padding:0}
-.menu a{position:relative;display:block;padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--muted);font-weight:500;font-size:15px;transition:color .15s,background .15s}
-.menu a:hover{color:var(--ink);background:var(--surface)}
+.mark{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--navy);color:#fff;font:700 14px "Space Grotesk",Inter,sans-serif;position:relative}
+.mark::after{content:"";position:absolute;right:-3px;bottom:-3px;width:10px;height:10px;border-radius:50%;background:var(--teal);border:2px solid var(--surface)}
+.menu{display:flex;align-items:center;gap:2px;list-style:none;padding:0}
+.menu a{position:relative;display:block;padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--muted-2);font-weight:500;font-size:15px;transition:color .15s,background .15s}
+.menu a:hover{color:var(--ink);background:var(--bg)}
 .menu a[aria-current=true]{color:var(--ink)}
-.menu a[aria-current=true]::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;border-radius:2px;background:var(--accent)}
-.toggle{display:none;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.toggle svg{width:20px;height:20px}
+.menu a[aria-current=true]::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;border-radius:2px;background:var(--teal)}
+.toggle{display:none;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
 
-/* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:var(--r-sm);border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .18s,color .18s,border-color .18s,transform .18s var(--ease),box-shadow .18s}
-.btn svg{width:18px;height:18px;flex:none}
-.btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px -12px rgba(14,17,22,.5)}
+/* ---------- buttons & links ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 22px;border-radius:var(--r-sm);border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .18s,color .18s,border-color .18s,transform .18s var(--ease),box-shadow .18s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 22px -14px rgba(23,43,77,.6)}
 .btn:active{transform:translateY(0);box-shadow:none}
-.btn .ext{width:15px;height:15px;opacity:.6}
-.btn.primary{background:var(--ink);color:var(--bg)}
-.btn.primary:hover{background:color-mix(in srgb,var(--ink) 85%,var(--accent))}
-.btn.mint{background:var(--mint);border-color:var(--mint);color:var(--onMint)}
-.btn.mint:hover{background:color-mix(in srgb,var(--mint) 80%,#ffffff)}
-.btn.quiet{border-color:var(--line)}
-.btn.quiet:hover{border-color:var(--ink)}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.primary:hover{background:var(--slate);border-color:var(--slate)}
+.btn.accent{background:var(--teal-btn);border-color:var(--teal-btn);color:#fff}
+.btn.accent:hover{background:#0C6E5C;border-color:#0C6E5C}
+.btn.ghost{border-color:var(--line);background:var(--surface)}
+.btn.ghost:hover{border-color:var(--ink)}
 .btn.sm{min-height:40px;padding:0 14px;font-size:14px}
-.tlink{display:inline-flex;align-items:center;gap:7px;font-weight:600;color:var(--accent);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.btn .ic{width:18px;height:18px}
+.btn .ext{width:15px;height:15px;opacity:.65}
+.navy .btn{border-color:rgba(255,255,255,.35);color:#fff}
+.navy .btn:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+.navy .btn.accent{background:var(--teal-btn);border-color:var(--teal-btn)}
+.navy .btn.accent:hover{background:#0C6E5C}
+.tlink{display:inline-flex;align-items:center;gap:7px;font-weight:600;color:var(--teal-ink);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;transition:text-decoration-thickness .15s}
 .tlink:hover{text-decoration-thickness:2.5px}
-.tlink svg{width:16px;height:16px;flex:none}
+.tlink .ic{width:17px;height:17px}
 
-/* hero */
-.hero{position:relative;isolation:isolate}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(color-mix(in srgb,var(--ink) 16%,transparent) 1px,transparent 1.3px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse 70% 80% at 78% 45%,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse 70% 80% at 78% 45%,#000 0%,transparent 70%);opacity:.55;pointer-events:none}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;align-items:center;padding-block:clamp(40px,6vw,88px)}
-.hero h1{font-size:clamp(42px,5.6vw,68px)}
-.role{margin-top:14px;font:600 clamp(19px,2vw,24px)/1.3 "Space Grotesk",Inter,sans-serif;color:var(--accent)}
-.lead{margin-top:20px;font-size:clamp(18px,1.6vw,20px);line-height:1.5;max-width:32em}
+/* ---------- hero ---------- */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--bg)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse 75% 85% at 72% 40%,#000 10%,transparent 72%);mask-image:radial-gradient(ellipse 75% 85% at 72% 40%,#000 10%,transparent 72%);opacity:.7}
+.hero::after{content:"";position:absolute;z-index:-1;width:min(62vw,760px);aspect-ratio:1;right:-12%;top:-30%;background:radial-gradient(closest-side,rgba(21,154,131,.10),transparent 70%);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:44px;align-items:center;padding-block:clamp(48px,7vw,104px)}
+.avail{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 10px;border-radius:var(--r-pill);background:var(--surface);border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--muted-2);box-shadow:var(--sh-1)}
+.pulse{position:relative;width:9px;height:9px;border-radius:50%;background:var(--teal);flex:none}
+.anim .pulse::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--teal);opacity:0;animation:ping 2.4s var(--ease) infinite}
+@keyframes ping{0%{transform:scale(.6);opacity:.6}100%{transform:scale(1.6);opacity:0}}
+.hero h1{margin-top:22px;font-size:clamp(44px,6vw,78px);font-weight:700;line-height:1.02;letter-spacing:-.03em}
+.role{margin-top:16px;font:600 clamp(19px,1.75vw,24px)/1.3 "Space Grotesk",Inter,sans-serif;color:var(--teal-ink)}
+.role .sep{color:#B9C5D2;margin-inline:.25em}
+.lead{margin-top:22px;font-size:clamp(18px,1.6vw,21px);line-height:1.5;max-width:31em;color:var(--ink)}
 .sub{margin-top:12px;color:var(--muted);max-width:36em}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.social{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:22px;font-size:15px}
-.loc{display:inline-flex;align-items:center;gap:6px;color:var(--muted)}
-.loc svg{width:16px;height:16px}
-.spec{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--lift);overflow:hidden}
-.spec-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 20px;background:var(--mint);color:var(--onMint)}
-.spec-head h2{font-size:19px}
-.live{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;white-space:nowrap}
-.live::before{content:"";width:9px;height:9px;border-radius:50%;background:#0b6b3a;box-shadow:0 0 0 3px rgba(11,107,58,.18)}
-.spec dl{margin:0;padding:6px 20px}
-.spec dl>div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 16px;padding:11px 0;border-top:1px solid var(--line)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.social{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-top:24px;font-size:15px}
+.loc{display:inline-flex;align-items:center;gap:7px;color:var(--muted)}
+.loc .ic{width:17px;height:17px}
+.spec{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-3);overflow:hidden}
+.spec-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px 22px;background:var(--navy);color:#fff}
+.spec-head h2{font-size:19px;display:flex;align-items:center;gap:10px}
+.spec-head h2 .ic{color:var(--teal-light)}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;white-space:nowrap;color:var(--teal-light)}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal-light);box-shadow:0 0 0 4px rgba(111,216,195,.18)}
+.spec dl{padding:6px 22px}
+.spec dl>div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 16px;padding:12px 0;border-top:1px solid var(--line)}
 .spec dl>div:first-child{border-top:0}
 .spec dt{color:var(--muted);font-size:14px}
 .spec dd{margin:0;font-weight:500}
-.spec dd b{font:700 19px "Space Grotesk",Inter,sans-serif;font-variant-numeric:tabular-nums}
-.spec-foot{padding:14px 20px;border-top:1px solid var(--line);background:var(--surface);font-size:14px;color:var(--muted);display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+.spec dd b{font:700 19px "Space Grotesk",Inter,sans-serif;color:var(--teal-ink);font-variant-numeric:tabular-nums}
+.spec-foot{padding:14px 22px;border-top:1px solid var(--line);background:var(--bg);font-size:14px;color:var(--muted);display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+.anim .hero .in{animation:rise .8s var(--ease) both}
+.anim .hero h1.in{animation-name:lift}
+.anim .hero .d1{animation-delay:.06s}.anim .hero .d2{animation-delay:.14s}.anim .hero .d3{animation-delay:.22s}.anim .hero .d4{animation-delay:.3s}.anim .hero .d5{animation-delay:.38s}.anim .hero .d6{animation-delay:.3s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes lift{from{transform:translateY(10px)}to{transform:none}}
 
-/* section heads */
-.head{display:grid;gap:12px;margin-bottom:clamp(28px,3.5vw,44px);max-width:44em}
-.head h2{font-size:clamp(32px,3.8vw,46px)}
-.head p{color:var(--muted);font-size:18px;line-height:1.55}
-
-/* experience */
-.xp{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(20px,3vw,36px);background:var(--card);box-shadow:var(--shadow)}
-.xp-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:flex-start;padding-bottom:22px;border-bottom:1px solid var(--line)}
-.xp-top h3{font-size:clamp(24px,2.6vw,30px)}
-.xp-org{margin-top:6px;font-weight:600;color:var(--accent)}
+/* ---------- experience ---------- */
+.xp{display:grid;grid-template-columns:minmax(0,1fr);gap:20px 40px}
+.rail{display:flex;align-items:center;gap:12px}
+.rail time{font:700 16px "Space Grotesk",Inter,sans-serif;white-space:nowrap}
+.rail span{color:var(--muted);font-size:14px}
+.rail .node{width:14px;height:14px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 5px var(--teal-tint);flex:none}
+.xp-body{display:grid;gap:26px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(22px,3vw,40px);box-shadow:var(--sh-1)}
+.xp-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:flex-start}
+.xp-head h3{font-size:clamp(26px,2.8vw,34px)}
+.xp-org{margin-top:8px;display:flex;align-items:center;gap:10px;font-weight:600;color:var(--teal-ink);font-size:17px}
+.xp-org .ic{color:var(--teal)}
 .xp-when{text-align:right;color:var(--muted);font-size:15px}
-.xp-when b{display:block;color:var(--ink)}
-.xp-summary{font-size:17.5px;max-width:52em}
-.metrics{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
-.metric{flex:1 1 8.5em;background:var(--surface);padding:14px 16px}
-.metric b{display:block;font:700 clamp(26px,2.6vw,32px)/1.05 "Space Grotesk",Inter,sans-serif;font-variant-numeric:tabular-nums}
-.metric span{font-size:13.5px;color:var(--muted)}
-.xp-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:28px 44px}
-.xp-cols h4{font-size:18px;margin-bottom:14px}
-.ticks{list-style:none;padding:0;display:grid;gap:12px}
-.ticks li{position:relative;padding-left:26px}
-.ticks li::before{content:"";position:absolute;left:2px;top:.55em;width:12px;height:7px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
-.challenges{display:grid;gap:12px}
-.challenge{border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px 14px 18px;background:var(--surface);position:relative;transition:border-color .18s}
-.challenge::before{content:"";position:absolute;left:-1px;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:var(--mint)}
-.challenge:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
-.challenge b{display:block;font:700 16px "Space Grotesk",Inter,sans-serif;margin-bottom:4px}
+.xp-when b{display:block;color:var(--ink);font-weight:600}
+.xp-summary{font-size:17.5px;line-height:1.65;max-width:54em;color:var(--ink)}
+.hl{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
+.hl li{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;padding:6px 12px;border-radius:var(--r-pill);background:var(--teal-tint);color:var(--teal-ink)}
+.hl li .ic{width:16px;height:16px}
+.kpi{display:flex;flex-wrap:wrap;background:var(--navy);border-radius:var(--r-md);overflow:hidden;position:relative}
+.kpi::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.4px);background-size:16px 16px;pointer-events:none}
+.metric{flex:1 1 7.4em;position:relative;padding:18px 16px 16px;border-right:1px solid var(--line-navy);border-bottom:1px solid var(--line-navy);color:var(--on-navy)}
+.metric b{display:block;font:700 clamp(28px,2.8vw,36px)/1 "Space Grotesk",Inter,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.metric b em{font-style:normal;color:var(--teal-light)}
+.metric span{display:block;margin-top:6px;font-size:13.5px;color:var(--on-navy-2)}
+.xp-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:30px 48px}
+.xp-cols h4{font-size:19px;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.xp-cols h4 .ic{color:var(--teal)}
+.ticks{list-style:none;padding:0;display:grid;gap:14px}
+.ticks li{position:relative;padding-left:30px;color:var(--ink)}
+.ticks li::before{content:"";position:absolute;left:0;top:.2em;width:20px;height:20px;border-radius:50%;background:var(--teal-tint)}
+.ticks li::after{content:"";position:absolute;left:6px;top:.52em;width:8px;height:4.5px;border-left:2px solid var(--teal-ink);border-bottom:2px solid var(--teal-ink);transform:rotate(-45deg)}
+.challenges{display:grid;gap:0;border-left:2px solid var(--line);margin-left:9px}
+.challenge{position:relative;padding:0 0 22px 26px}
+.challenge:last-child{padding-bottom:0}
+.challenge::before{content:"";position:absolute;left:-8px;top:.25em;width:14px;height:14px;border-radius:50%;background:var(--surface);border:2px solid var(--teal)}
+.challenge b{display:block;font:700 16.5px "Space Grotesk",Inter,sans-serif;margin-bottom:4px}
 .challenge p{font-size:15px;color:var(--muted)}
-.confidential{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--muted);border-left:3px solid var(--mint);padding:2px 0 2px 12px}
+.confidential{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--muted-2);background:var(--bg);border:1px dashed var(--line);border-radius:var(--r-md);padding:12px 14px}
+.confidential .ic{color:var(--teal);margin-top:2px;width:18px;height:18px}
 
-/* projects */
-.featured{border-radius:var(--r-lg);background:var(--ink);color:var(--bg);padding:clamp(22px,3vw,40px);display:grid;grid-template-columns:minmax(0,1fr);gap:28px 44px;margin-bottom:24px;box-shadow:var(--lift)}
-.featured h3{font-size:clamp(26px,3vw,36px)}
-.featured .muted{color:color-mix(in srgb,var(--bg) 72%,var(--ink))}
+/* ---------- projects ---------- */
+.case{display:grid;grid-template-columns:minmax(0,1fr);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--sh-2);margin-bottom:40px}
+.case-main{padding:clamp(22px,3vw,44px);display:grid;gap:20px;align-content:start}
+.case h3{font-size:clamp(28px,3.2vw,40px)}
+.case .meta{margin-top:8px;color:var(--muted)}
+.case-desc{font-size:17.5px;line-height:1.6}
 .tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
-.tags li{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
-.featured .tags li{border-color:color-mix(in srgb,var(--bg) 30%,var(--ink))}
-.featured .tags li.on{background:var(--mint);color:var(--onMint);border-color:var(--mint)}
-.facts{display:grid;gap:0;margin:0}
-.facts>div{display:grid;grid-template-columns:10em minmax(0,1fr);gap:4px 18px;padding:11px 0;border-top:1px solid var(--line)}
-.featured .facts>div{border-color:color-mix(in srgb,var(--bg) 22%,var(--ink))}
+.tags li{font-size:13px;font-weight:600;padding:5px 11px;border-radius:var(--r-pill);border:1px solid var(--line);color:var(--muted-2);background:var(--surface);white-space:nowrap}
+.tags li.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.case-side{background:var(--navy);color:var(--on-navy);padding:clamp(22px,3vw,40px);display:grid;gap:14px;align-content:center;position:relative}
+.case-side::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.4px);background-size:18px 18px;pointer-events:none}
+.case-side>*{position:relative}
+.side-title{font-size:14px;font-weight:600;color:var(--on-navy-2);display:flex;align-items:center;gap:8px}
+.side-title .ic{color:var(--teal-light);width:18px;height:18px}
+.stack{display:grid;gap:8px}
+.layer{border-radius:var(--r-sm);padding:11px 14px;border:1px solid var(--line-navy);background:rgba(255,255,255,.04);display:grid;gap:2px}
+.layer b{font:700 15px "Space Grotesk",Inter,sans-serif;color:#fff}
+.layer span{font-size:13.5px;color:var(--on-navy-2)}
+.layer.core{background:var(--teal-btn);border-color:var(--teal-btn)}
+.layer.core span{color:#FFFFFF}
+.down{justify-self:center;font-size:14px;line-height:1;color:var(--on-navy-2)}
+.facts{display:grid}
+.facts>div{display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:4px 20px;padding:12px 0;border-top:1px solid var(--line)}
 .facts dt{font-weight:600;font-size:14.5px}
-.facts dd{margin:0;font-size:15px}
-.featured .facts dd{color:color-mix(in srgb,var(--bg) 82%,var(--ink))}
-.stack{display:grid;gap:8px;align-content:start}
-.layer{border-radius:var(--r-sm);padding:10px 14px;border:1px solid color-mix(in srgb,var(--bg) 25%,var(--ink));display:grid;gap:2px}
-.layer b{font:700 15px "Space Grotesk",Inter,sans-serif}
-.layer span{font-size:13.5px;color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
-.layer.core{background:var(--mint);color:var(--onMint);border-color:var(--mint)}
-.layer.core span{color:#24412f}
-.down{justify-self:center;font-size:14px;line-height:1;color:color-mix(in srgb,var(--bg) 60%,var(--ink))}
-.carousel{position:relative}
-.car-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-bottom:16px}
-.car-title{font-size:20px}
-.car-ctrl{display:flex;align-items:center;gap:8px}
-.car-btn{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
-.car-btn:hover{border-color:var(--ink)}
-.car-btn:active{transform:scale(.96)}
-.car-btn svg{width:18px;height:18px}
-.car-btn .i-play{display:none}
-.car-btn[aria-pressed=true] .i-play{display:block}
-.car-btn[aria-pressed=true] .i-pause{display:none}
-.car-count{min-width:3.6em;text-align:center;font-size:14px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
-.cards{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;padding:0 0 14px;border-radius:var(--r-lg)}
-.cards::-webkit-scrollbar{display:none}
-.cards:focus-visible{outline-offset:4px}
-.cards>.proj{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;align-self:start}
-.cards>.proj:hover{transform:none;box-shadow:var(--shadow)}
-.dots{display:flex;justify-content:center;gap:4px;margin-top:2px}
-.dots button{position:relative;width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer}
-.dots button::before{content:"";position:absolute;left:6px;right:6px;top:19px;height:6px;border-radius:999px;background:var(--line)}
-.dots button::after{content:"";position:absolute;left:6px;top:19px;height:6px;width:0;border-radius:999px;background:var(--accent)}
-.dots button[aria-current=true]::after{width:calc(100% - 12px)}
-.carousel.playing .dots button[aria-current=true]::after{width:0;animation:fill var(--dwell,7s) linear forwards}
-@keyframes fill{to{width:calc(100% - 12px)}}
+.facts dd{margin:0;font-size:15px;color:var(--muted-2)}
 .more{border-top:1px solid var(--line)}
-.more summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding-top:6px;cursor:pointer;font-weight:600;color:var(--accent);list-style:none}
+.more summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding-top:6px;cursor:pointer;font-weight:600;color:var(--teal-ink);list-style:none}
 .more summary::-webkit-details-marker{display:none}
 .more summary .hide,.more[open] summary .show{display:none}
 .more[open] summary .hide{display:inline}
 .more .chev{width:18px;height:18px;transition:transform .2s}
 .more[open] .chev{transform:rotate(180deg)}
-.featured .more{border-color:color-mix(in srgb,var(--bg) 22%,var(--ink))}
-.featured .more summary{color:var(--mint)}
-.proj{display:grid;grid-template-columns:minmax(0,1fr);border:1px solid var(--line);border-radius:var(--r-lg);background:var(--card);box-shadow:var(--shadow);overflow:hidden;transition:border-color .22s,transform .22s var(--ease),box-shadow .22s}
-.proj:hover{border-color:color-mix(in srgb,var(--accent) 35%,var(--line));transform:translateY(-2px);box-shadow:var(--lift)}
-.proj-preview{background:var(--surface);padding:clamp(20px,2.4vw,28px);display:grid;gap:18px;align-content:start;border-top:1px solid var(--line);position:relative;order:2}
-.proj-preview::before{content:"";position:absolute;inset:0;background-image:radial-gradient(color-mix(in srgb,var(--ink) 10%,transparent) 1px,transparent 1.3px);background-size:18px 18px;opacity:.5;pointer-events:none}
+.carousel{position:relative}
+.car-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-bottom:18px}
+.car-title{font-size:22px}
+.car-ctrl{display:flex;align-items:center;gap:8px}
+.car-btn{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s,color .15s,transform .15s}
+.car-btn:hover{border-color:var(--navy);background:var(--navy);color:#fff}
+.car-btn:active{transform:scale(.95)}
+.car-btn .ic{width:18px;height:18px}
+.car-btn .i-play{display:none}
+.car-btn[aria-pressed=true] .i-play{display:block}
+.car-btn[aria-pressed=true] .i-pause{display:none}
+.car-count{min-width:3.6em;text-align:center;font-size:14px;font-weight:600;color:var(--muted-2);font-variant-numeric:tabular-nums}
+.cards{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;padding:0 0 14px;border-radius:var(--r-lg)}
+.cards::-webkit-scrollbar{display:none}
+.cards:focus-visible{outline-offset:4px}
+.proj{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;align-self:start;display:grid;grid-template-columns:minmax(0,1fr);border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);box-shadow:var(--sh-1);overflow:hidden;transition:border-color .25s,box-shadow .25s}
+.proj:hover{border-color:#C6D2DE;box-shadow:var(--sh-2)}
+.proj-preview{background:var(--soft);padding:clamp(20px,2.4vw,30px);display:grid;gap:18px;align-content:start;border-top:1px solid var(--line);position:relative;order:2}
+.proj-preview::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(23,43,77,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(23,43,77,.05) 1px,transparent 1px);background-size:24px 24px;pointer-events:none}
 .proj-preview>*{position:relative}
-.pv-title{font-size:13.5px;font-weight:600;color:var(--muted)}
+.pv-title{font-size:13.5px;font-weight:600;color:var(--muted-2);display:flex;align-items:center;gap:8px}
+.pv-title .ic{width:17px;height:17px;color:var(--teal)}
 .pv-stack{list-style:none;padding:0;display:grid;gap:5px}
-.pv-stack li{background:var(--card);border:1.5px solid var(--ink);border-radius:var(--r-sm);padding:9px 12px;font:700 15px "Space Grotesk",Inter,sans-serif}
-.pv-stack li.core{background:var(--mint);border-color:var(--mint);color:var(--onMint)}
-.pv-stack li.pv-arrow{background:none;border:0;padding:0;text-align:center;font:500 13px/1 Inter,sans-serif;color:var(--muted)}
+.pv-stack li{background:var(--surface);border:1.5px solid var(--ink);border-radius:var(--r-sm);padding:9px 12px;font:700 15px "Space Grotesk",Inter,sans-serif;box-shadow:var(--sh-1)}
+.pv-stack li.core{background:var(--navy);border-color:var(--navy);color:#fff}
+.pv-stack li.pv-arrow{background:none;border:0;box-shadow:none;padding:0;text-align:center;font:500 13px/1 Inter,sans-serif;color:var(--muted)}
 .pv-track{list-style:none;padding:0;display:grid;gap:12px;position:relative}
-.pv-track::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:var(--line)}
+.pv-track::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:#C6D2DE}
 .pv-track li{position:relative;padding-left:28px;font:700 15px "Space Grotesk",Inter,sans-serif}
-.pv-track li::before{content:"";position:absolute;left:0;top:.2em;width:16px;height:16px;border-radius:50%;background:var(--card);border:2px solid var(--ink)}
-.pv-track li.core::before{background:var(--mint);border-color:var(--mint)}
+.pv-track li::before{content:"";position:absolute;left:0;top:.2em;width:16px;height:16px;border-radius:50%;background:var(--surface);border:2px solid var(--ink)}
+.pv-track li.core::before{background:var(--teal);border-color:var(--teal)}
 .pv-pills{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0}
-.pv-pills li{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--card);border:1px dashed color-mix(in srgb,var(--ink) 35%,transparent);white-space:nowrap}
-.proj-main{padding:clamp(20px,2.6vw,32px);display:grid;gap:18px;align-content:start}
+.pv-pills li{font-size:13px;font-weight:600;padding:4px 10px;border-radius:var(--r-pill);background:var(--surface);border:1px dashed #9FB0C3;white-space:nowrap}
+.figrow{display:flex;flex-wrap:wrap;gap:10px 26px;padding-top:16px;border-top:1px solid #C6D2DE}
+.figrow div b{display:block;font:700 30px/1 "Space Grotesk",Inter,sans-serif;color:var(--navy);font-variant-numeric:tabular-nums}
+.figrow div span{font-size:13.5px;color:var(--muted-2)}
+.proj-main{padding:clamp(20px,2.8vw,36px);display:grid;gap:18px;align-content:start}
 .proj-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:flex-start}
-.proj-head h3{font-size:clamp(24px,2.4vw,28px)}
+.proj-head h3{font-size:clamp(25px,2.6vw,32px)}
 .proj-meta{margin-top:6px;color:var(--muted);font-size:15px}
-.proj-desc{font-size:16.5px}
-.figrow{display:flex;flex-wrap:wrap;gap:10px 26px;padding-top:16px;border-top:1px solid var(--line)}
-.figrow div b{display:block;font:700 28px/1 "Space Grotesk",Inter,sans-serif;font-variant-numeric:tabular-nums}
-.figrow div span{font-size:13.5px;color:var(--muted)}
+.proj-desc{font-size:16.5px;line-height:1.6}
+.tech{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0}
+.tech li{font-size:13px;font-weight:600;padding:4px 10px;border-radius:6px;background:var(--bg);border:1px solid var(--line);color:var(--muted-2);white-space:nowrap}
 .proj-lists{display:grid;grid-template-columns:minmax(0,1fr);gap:4px 32px}
-.sublist h4{font-size:15.5px;margin:10px 0 10px}
-.sublist ul{padding-left:20px;display:grid;gap:6px;font-size:15px}
-.sublist li::marker{color:var(--accent)}
+.sublist h4{font-size:15.5px;margin:10px 0}
+.sublist ul{padding-left:20px;display:grid;gap:6px;font-size:15px;color:var(--muted-2)}
+.sublist li::marker{color:var(--teal)}
+.dots{display:flex;justify-content:center;gap:4px;margin-top:2px}
+.dots button{position:relative;width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer}
+.dots button::before{content:"";position:absolute;left:6px;right:6px;top:19px;height:6px;border-radius:var(--r-pill);background:#CBD5E1}
+.dots button::after{content:"";position:absolute;left:6px;top:19px;height:6px;width:0;border-radius:var(--r-pill);background:var(--teal)}
+.dots button[aria-current=true]::after{width:calc(100% - 12px)}
+.carousel.playing .dots button[aria-current=true]::after{width:0;animation:fill var(--dwell,7s) linear forwards}
+@keyframes fill{to{width:calc(100% - 12px)}}
 
-/* engineering */
-.eng{background:var(--surface);border-block:1px solid var(--line)}
+/* ---------- architecture (signature) ---------- */
+.arch-band{position:relative;isolation:isolate;overflow:hidden}
+.arch-band::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:linear-gradient(to bottom,#000,transparent 92%);mask-image:linear-gradient(to bottom,#000,transparent 92%)}
+.flow-title{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:22px}
+.flow-title h3{font-size:clamp(22px,2.2vw,26px);color:#fff}
+.flow-title p{color:var(--on-navy-2);font-size:14.5px}
+.flowmap{display:grid;grid-template-columns:minmax(0,1fr);gap:0;list-style:none;padding:0}
+.fnode{position:relative;background:var(--slate);border:1px solid var(--line-navy);border-radius:var(--r-md);padding:18px;display:grid;gap:8px;align-content:start;transition:border-color .25s,transform .25s var(--ease)}
+.fnode:hover{border-color:rgba(111,216,195,.6);transform:translateY(-2px)}
+.fnode.end{background:var(--teal-btn);border-color:var(--teal-btn)}
+.fic{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:rgba(111,216,195,.12);color:var(--teal-light)}
+.fnode.end .fic{background:rgba(255,255,255,.16);color:#fff}
+.fstep{font-size:13px;font-weight:600;color:var(--teal-light);font-variant-numeric:tabular-nums}
+.fnode.end .fstep{color:#FFFFFF}
+.fnode b{font:700 17px/1.2 "Space Grotesk",Inter,sans-serif;color:#fff}
+.fnode ul{list-style:none;padding:0;display:grid;gap:4px;font-size:13.5px;color:var(--on-navy-2)}
+.fnode.end ul{color:#FFFFFF}
+.wire{position:relative;height:30px;margin-left:38px;width:2px;background:rgba(255,255,255,.16)}
+.wire i{position:absolute;left:-3px;top:0;width:8px;height:8px;border-radius:50%;background:var(--teal-light);box-shadow:0 0 10px rgba(111,216,195,.8);opacity:0}
+.anim .wire i{animation:flowY 1.8s linear infinite}
+.anim .wire:nth-child(4) i{animation-delay:.45s}.anim .wire:nth-child(6) i{animation-delay:.9s}.anim .wire:nth-child(8) i{animation-delay:1.35s}
+@keyframes flowY{0%{top:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{top:calc(100% - 8px);opacity:0}}
+@keyframes flowX{0%{left:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:calc(100% - 8px);opacity:0}}
+.flow-note{margin-top:20px;display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--on-navy-2)}
+.flow-note .ic{width:18px;height:18px;color:var(--teal-light);margin-top:2px}
+.eng-panels{background:var(--soft)}
 .diagrams{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(20px,2.6vw,32px);display:grid;gap:18px;align-content:start;box-shadow:var(--shadow)}
-.panel h3{font-size:clamp(22px,2.2vw,26px)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(22px,2.8vw,34px);display:grid;gap:18px;align-content:start;box-shadow:var(--sh-1)}
+.panel h3{font-size:clamp(22px,2.2vw,26px);display:flex;align-items:center;gap:12px}
+.panel h3 .pic{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--teal-tint);color:var(--teal-ink);flex:none}
 .panel>p{color:var(--muted)}
-.duo{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
 .arch h4{font-size:16px;margin-bottom:10px}
 .arch .src{font-size:13.5px;color:var(--muted);margin-top:10px}
-.box{border:1.5px solid var(--ink);border-radius:var(--r-sm);padding:10px 12px;background:var(--card)}
+.clean{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.box{border:1.5px solid var(--ink);border-radius:var(--r-sm);padding:10px 12px;background:var(--surface)}
 .box b{display:block;font:700 15px "Space Grotesk",Inter,sans-serif}
 .box span{font-size:13.5px;color:var(--muted)}
-.box.core{background:var(--mint);border-color:var(--mint);color:var(--onMint)}
-.box.core span{color:#24412f}
+.box.core{background:var(--navy);border-color:var(--navy);color:#fff}
+.box.core span{color:var(--on-navy-2)}
 .box.ext{border-style:dashed}
-.clean{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .arrowv{justify-self:center;color:var(--muted);font-size:13px;line-height:1.2;text-align:center}
-.pipe{list-style:none;padding:0;display:grid;gap:0;counter-reset:step;position:relative}
+.pipe{list-style:none;padding:0;display:grid;counter-reset:step;position:relative}
 .pipe li{position:relative;display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:12px;padding:9px 0;counter-increment:step}
-.pipe li::before{content:counter(step);display:grid;place-items:center;width:2.2em;height:2.2em;border-radius:50%;border:1.5px solid var(--ink);background:var(--card);font:700 13px "Space Grotesk",Inter,sans-serif;position:relative;z-index:1}
+.pipe li::before{content:counter(step);display:grid;place-items:center;width:2.2em;height:2.2em;border-radius:50%;border:1.5px solid var(--ink);background:var(--surface);font:700 13px "Space Grotesk",Inter,sans-serif;position:relative;z-index:1}
 .pipe li::after{content:"";position:absolute;left:1.1em;top:2.6em;bottom:-.4em;width:1.5px;background:var(--line)}
 .pipe li:last-child::after{display:none}
-.pipe li.db::before{background:var(--mint);border-color:var(--mint);color:var(--onMint)}
+.pipe li.db::before{background:var(--teal-btn);border-color:var(--teal-btn);color:#fff}
 .pipe b{font-weight:600}
-.pipe li.phase{display:block;counter-increment:none;padding:14px 0 4px;font-size:13px;font-weight:600;color:var(--accent)}
+.pipe span{display:block;font-size:14px;color:var(--muted)}
+.pipe li.phase{display:block;counter-increment:none;padding:14px 0 4px;font-size:13px;font-weight:600;color:var(--teal-ink)}
 .pipe li.phase:first-child{padding-top:0}
 .pipe li.phase::before,.pipe li.phase::after{display:none}
-.pipe span{display:block;font-size:14px;color:var(--muted)}
-.lanes{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
-.lane{border:1px solid var(--line);border-radius:var(--r-md);padding:16px;background:var(--surface)}
+.lanes{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.lane{border:1px solid var(--line);border-radius:var(--r-md);padding:16px;background:var(--bg)}
 .lane h4{font-size:16px;margin-bottom:4px}
 .lane .note{font-size:13.5px;color:var(--muted);margin-bottom:12px}
 .steps{list-style:none;padding:0;display:grid;gap:6px}
-.steps li{background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);padding:9px 12px;font-size:14.5px}
-.steps li.join{background:var(--mint);border-color:var(--mint);color:var(--onMint);font-weight:600}
-.steps .arrowv{padding:0}
-.wf{display:grid;gap:14px}
+.steps li{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);padding:9px 12px;font-size:14.5px}
+.steps li.join{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:600}
+.wf{display:grid;gap:16px}
 .wf-main{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;list-style:none;padding:0}
-.wf-main li{border:1.5px solid var(--ink);border-radius:var(--r-sm);padding:10px 12px;background:var(--card);position:relative}
+.wf-main li{border:1.5px solid var(--ink);border-radius:var(--r-sm);padding:10px 12px;background:var(--surface);position:relative}
 .wf-main li:not(:last-child)::after{content:"↓";position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);font-size:14px;line-height:1;color:var(--muted)}
 .wf-main li b{display:block;font:700 15px "Space Grotesk",Inter,sans-serif}
 .wf-main li span{font-size:13px;color:var(--muted)}
-.wf-main li.done{background:var(--mint);border-color:var(--mint);color:var(--onMint)}
-.wf-main li.done span{color:#24412f}
+.wf-main li.done{background:var(--teal-btn);border-color:var(--teal-btn);color:#fff}
+.wf-main li.done span{color:#FFFFFF}
 .wf-main li.opt{border-style:dashed}
-.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px}
-.rule{border-left:3px solid var(--accent);padding:4px 0 4px 12px;font-size:14.5px}
-.rule b{display:block}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px}
+.rule{border-left:3px solid var(--teal);padding:4px 0 4px 12px;font-size:14.5px;color:var(--muted-2)}
+.rule b{display:block;color:var(--ink)}
 .tests{display:grid;gap:8px}
-.tier{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;border:1px solid var(--line);border-radius:var(--r-md);padding:12px 16px;background:var(--surface)}
+.tier{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;border:1px solid var(--line);border-radius:var(--r-md);padding:12px 16px;background:var(--bg)}
 .tier b{font-weight:600}
 .tier span{font-size:14px;color:var(--muted);grid-column:1}
-.tier em{font-style:normal;font:600 13px Inter,sans-serif;white-space:nowrap;grid-row:1/span 2;grid-column:2;padding:5px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
-.tier.wide em{background:var(--mint);border-color:var(--mint);color:var(--onMint);font-weight:700}
-.tier.wide{background:var(--mintSoft)}
+.tier em{font-style:normal;font:600 13px Inter,sans-serif;white-space:nowrap;grid-row:1/span 2;grid-column:2;padding:5px 11px;border-radius:var(--r-pill);background:var(--surface);border:1px solid var(--line)}
+.tier.wide{background:var(--teal-tint);border-color:#BFE6DD}
+.tier.wide em{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
 
-/* skills */
-.skills{display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--line)}
-.skill{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;gap:6px 40px;padding:20px 0;border-bottom:1px solid var(--line);align-items:start}
-.skill h3{font-size:19px}
-.skill p{font-size:14.5px;color:var(--muted);margin-bottom:8px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
-.chips li{font-size:14px;padding:5px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);white-space:nowrap;transition:border-color .15s,background .15s}
-.chips li:hover{border-color:var(--accent);background:var(--mintSoft)}
+/* ---------- skills ---------- */
+.skills{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.skill{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-content:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;box-shadow:var(--sh-1);transition:border-color .2s,box-shadow .2s,transform .2s var(--ease)}
+.skill:hover{border-color:#C6D2DE;box-shadow:var(--sh-2);transform:translateY(-2px)}
+.skill .sic{grid-row:1/span 2;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--navy);color:var(--teal-light)}
+.skill h3{font-size:19px;align-self:end}
+.skill p{font-size:14px;color:var(--muted)}
+.skill .chips{grid-column:1/-1;margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;list-style:none;padding:0}
+.chips li{font-size:13.5px;font-weight:500;padding:5px 11px;border-radius:var(--r-pill);background:var(--bg);border:1px solid var(--line);white-space:nowrap;transition:border-color .15s,background .15s,color .15s}
+.chips li:hover{border-color:var(--teal);background:var(--teal-tint);color:var(--teal-ink)}
 
-/* education */
-.edu{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
-.edu-card{border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(20px,2.4vw,28px);background:var(--card);box-shadow:var(--shadow)}
-.edu-card h3{font-size:21px}
-.degree{margin-top:6px;font-size:16.5px}
-.edu-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin:22px 0 0;background:var(--line);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
-.edu-facts>div{background:var(--surface);padding:12px 14px}
+/* ---------- education ---------- */
+.edu{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.degree{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(22px,2.6vw,32px);box-shadow:var(--sh-1);display:grid;gap:8px;align-content:start}
+.degree .dic{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--navy);color:var(--teal-light);margin-bottom:8px}
+.degree h3{font-size:24px}
+.degree-name{font-size:16.5px;color:var(--muted-2)}
+.edu-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-top:16px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
+.edu-facts>div{background:var(--bg);padding:13px 15px}
 .edu-facts dt{font-size:13.5px;color:var(--muted)}
-.edu-facts dd{margin:2px 0 0;font-weight:500}
-.edu-facts dd b{font:700 24px/1.1 "Space Grotesk",Inter,sans-serif}
-.edu-sub{font-size:13.5px!important;font-family:Inter,sans-serif!important;letter-spacing:0!important;font-weight:600;color:var(--muted);margin-bottom:6px}
-.trow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:baseline;padding:13px 0;border-top:1px solid var(--line)}
-.edu-sub+.trow{border-top:0}
-.trow time{color:var(--muted);font-size:14.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.edu-facts dd{margin:3px 0 0;font-weight:500}
+.edu-facts dd b{font:700 26px/1.1 "Space Grotesk",Inter,sans-serif;color:var(--teal-ink)}
+.train{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(22px,2.6vw,32px);box-shadow:var(--sh-1)}
+.train h3{font-size:20px;display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.train h3 .ic{color:var(--teal)}
+.tline{list-style:none;padding:0;display:grid;position:relative}
+.tline::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tline li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:baseline;padding:0 0 20px 30px}
+.tline li::before{content:"";position:absolute;left:0;top:.35em;width:14px;height:14px;border-radius:50%;background:var(--surface);border:2px solid var(--teal)}
+.tline time{color:var(--muted);font-size:14.5px;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:500}
+.langs{padding-top:16px;border-top:1px solid var(--line);color:var(--muted-2)}
+.langs b{color:var(--ink)}
 
-/* contact + footer */
-.contact{background:var(--mint);color:var(--onMint);position:relative;isolation:isolate}
-.contact::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(14,17,22,.12) 1px,transparent 1.3px);background-size:22px 22px;-webkit-mask-image:linear-gradient(to left,#000,transparent 65%);mask-image:linear-gradient(to left,#000,transparent 65%);pointer-events:none}
-.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:28px 56px;align-items:end}
-.contact h2{font-size:clamp(34px,4.4vw,54px)}
-.contact p{font-size:18px;margin-top:14px;max-width:32em}
-.contact .mail{display:inline-block;margin-top:18px;font:700 clamp(20px,2.4vw,28px) "Space Grotesk",Inter,sans-serif;color:var(--onMint);overflow-wrap:anywhere;text-underline-offset:6px}
-.contact .ctas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.contact .btn{border-color:var(--onMint);color:var(--onMint);width:100%}
-.contact .btn.primary{background:var(--onMint);color:var(--mint)}
-.contact .btn:hover{background:var(--onMint);color:var(--mint)}
-.foot{padding-block:36px 24px;font-size:14.5px;color:var(--muted);background:var(--bg)}
-.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;align-items:center}
+/* ---------- contact & footer ---------- */
+.contact{position:relative;isolation:isolate;overflow:hidden}
+.contact::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1.4px);background-size:22px 22px;-webkit-mask-image:linear-gradient(to left,#000,transparent 70%);mask-image:linear-gradient(to left,#000,transparent 70%)}
+.contact::after{content:"";position:absolute;z-index:-1;width:520px;aspect-ratio:1;left:-160px;bottom:-320px;background:radial-gradient(closest-side,rgba(21,154,131,.22),transparent 70%)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:32px 56px;align-items:end}
+.contact h2{font-size:clamp(36px,4.6vw,58px);color:#fff}
+.contact p{font-size:18px;margin-top:16px;max-width:32em;color:var(--on-navy-2)}
+.mail{display:inline-flex;align-items:center;gap:12px;margin-top:22px;font:600 clamp(19px,2.3vw,27px) "Space Grotesk",Inter,sans-serif;color:#fff;text-decoration:none;overflow-wrap:anywhere;border-bottom:2px solid var(--teal-light);padding-bottom:4px}
+.mail .ic{width:24px;height:24px;color:var(--teal-light)}
+.mail:hover{color:var(--teal-light)}
+.contact .ctas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:0}
+.contact .btn{width:100%}
+.foot{background:var(--navy-2);color:var(--on-navy-2);padding-block:40px 28px;font-size:14.5px}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px 32px;align-items:center}
 .foot-brand{display:flex;align-items:center;gap:12px}
-.foot-brand b{display:block;color:var(--ink);font:700 16px "Space Grotesk",Inter,sans-serif}
-.foot-brand span:not(.mono-mark){font-size:14px}
-.foot nav{display:flex;flex-wrap:wrap;gap:6px 20px}
-.foot a{text-decoration:none;color:var(--muted);transition:color .15s}
-.foot a:hover{color:var(--ink)}
-.foot-base{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.foot-brand .mark::after{border-color:var(--navy-2)}
+.foot-brand .mark{background:var(--slate)}
+.foot-brand b{display:block;color:#fff;font:700 16px "Space Grotesk",Inter,sans-serif}
+.foot-brand span:not(.mark){font-size:14px}
+.foot nav{display:flex;flex-wrap:wrap;gap:6px 22px}
+.foot a{text-decoration:none;color:var(--on-navy-2);transition:color .15s;display:inline-flex;align-items:center;gap:6px}
+.foot a .ic{width:16px;height:16px}
+.foot a:hover{color:#fff}
+.foot-base{margin-top:26px;padding-top:22px;border-top:1px solid var(--line-navy)}
 .totop{font-weight:600}
 
-@media(min-width:720px){.proj-lists{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.skill{grid-template-columns:minmax(0,15em) minmax(0,1fr)}.skill h3{grid-column:1;grid-row:1}.skill p{grid-column:1;grid-row:2;margin:0}.skill .chips{grid-column:2;grid-row:1/span 2}.duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lanes{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.edu{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.xp-cols{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
-@media(min-width:960px){.featured .more{border-top:0}.featured .more summary{display:none}.hero .wrap{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:56px}.featured{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.proj{grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr)}.proj-preview{order:0;border-top:0;border-right:1px solid var(--line)}.proj.flip{grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr)}.proj.flip .proj-preview{order:2;border-right:0;border-left:1px solid var(--line)}.wf-main{grid-template-columns:repeat(7,minmax(0,1fr));gap:18px}.wf-main li:not(:last-child)::after{content:"→";left:auto;right:-15px;top:50%;bottom:auto;transform:translateY(-50%)}.diagrams{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.panel.full{grid-column:1/-1}.contact .wrap{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
-@media(max-width:959px){.proj:has(.more:not([open])) .facts{display:none}}
-@media(max-width:899px){.toggle{display:inline-flex}.menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:8px max(5vw,16px) 16px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.08)}.menu.open{display:flex}.menu a{padding:14px 12px;font-size:16px}.top .btn.cv{display:none}.menu .cv-item{display:block;margin-top:8px}.menu a[aria-current=true]{background:var(--surface)}.menu a[aria-current=true]::after{display:none}}
+/* ---------- reveal ---------- */
+.anim [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.anim [data-reveal].shown{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media(min-width:640px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.skills{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:720px){
+.proj-lists{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.lanes{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.xp-cols{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+}
+@media(min-width:960px){
+.hero .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px}
+.xp{grid-template-columns:11em minmax(0,1fr)}
+.rail{flex-direction:column;align-items:flex-start;gap:6px;position:relative;padding:24px 0 0 26px}
+.rail::before{content:"";position:absolute;left:6px;top:30px;bottom:-40px;width:2px;background:linear-gradient(var(--teal),var(--line))}
+.rail .node{position:absolute;left:0;top:27px}
+.case{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.case .more{border-top:0}
+.case .more summary{display:none}
+.proj{grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr)}
+.proj-preview{order:0;border-top:0;border-right:1px solid var(--line)}
+.proj.flip{grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr)}
+.proj.flip .proj-preview{order:2;border-right:0;border-left:1px solid var(--line)}
+.flowmap{grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr);align-items:stretch}
+.wire{height:2px;width:auto;margin:0;align-self:center}
+.wire i{top:-3px;left:0}
+.anim .wire i{animation-name:flowX}
+.diagrams{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.panel.full{grid-column:1/-1}
+.wf-main{grid-template-columns:repeat(7,minmax(0,1fr));gap:18px}
+.wf-main li:not(:last-child)::after{content:"→";left:auto;right:-15px;top:50%;bottom:auto;transform:translateY(-50%)}
+.edu{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+.contact .wrap{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+}
+@media(max-width:959px){.proj:has(.more:not([open])) .facts{display:none}.fnode{grid-template-columns:auto minmax(0,1fr);column-gap:14px;row-gap:4px}.fnode .fic{grid-row:1/span 3}.fnode .fstep,.fnode b,.fnode ul{grid-column:2}}
+@media(max-width:899px){
+.toggle{display:inline-flex}
+.menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:8px var(--gut-r) 18px var(--gut);background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 18px 30px -20px rgba(23,43,77,.35)}
+.menu.open{display:flex}
+.menu a{padding:14px 12px;font-size:16px}
+.menu a[aria-current=true]{background:var(--bg)}
+.menu a[aria-current=true]::after{display:none}
+.top .btn.cv{display:none}
+.menu .cv-item{display:block;margin-top:8px}
+.menu .cv-item .btn{width:100%;color:#fff}
+}
 @media(min-width:900px){.menu .cv-item{display:none}}
-@media(max-width:520px){.contact .ctas{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.proj-head .gh{width:100%}.edu-facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.trow{grid-template-columns:minmax(0,1fr)}.spec dl>div,.facts>div{grid-template-columns:minmax(0,1fr)}.xp-when{text-align:left}.ctas .btn{flex:1 1 100%}.tier{grid-template-columns:minmax(0,1fr)}.tier em{grid-row:auto;grid-column:1}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cards{scroll-behavior:auto}.more .chev{transition:none}.carousel.playing .dots button[aria-current=true]::after{animation:none;width:calc(100% - 12px)}.btn,.proj,.top,.chips li,.challenge{transition:none}.btn:hover,.proj:hover{transform:none}}
+@media(max-width:520px){
+.ctas .btn{flex:1 1 100%}
+.spec dl>div,.facts>div{grid-template-columns:minmax(0,1fr)}
+.xp-when{text-align:left}
+.kpi .metric{flex-basis:40%}
+.tier{grid-template-columns:minmax(0,1fr)}
+.tier em{grid-row:auto;grid-column:1;justify-self:start}
+.proj-head .gh{width:100%}
+.tline li{grid-template-columns:minmax(0,1fr)}
+.contact .ctas{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.hero h1{font-size:clamp(40px,11vw,52px)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cards{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation:none!important}}
+@media print{.top,.carousel .car-ctrl,.dots,.toggle{display:none}.anim [data-reveal]{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/><path d="m3 17.5 9 5 9-5" opacity=".5"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6.5L5.2 18a2 2 0 0 0 1.8 3h10a2 2 0 0 0 1.8-3L14 9.5V3"/><path d="M7.4 15h9.2"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3"/><path d="M12.5 15H17"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="2.2"/><circle cx="18.5" cy="6" r="2.2"/><circle cx="18.5" cy="18" r="2.2"/><path d="M7.7 12h3.3m0 0 5.4-5m-5.4 5 5.4 5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/></symbol>
+  <symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M2.5 12h3M18.5 12h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></symbol>
+  <symbol id="i-workflow" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="6" rx="1.5"/><rect x="14" y="15" width="7" height="6" rx="1.5"/><path d="M6.5 9v3.5a2 2 0 0 0 2 2H14"/><path d="m12 12.5 2 2-2 2"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M14.5 8.5l2 2"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c0 1.1 2.7 3 6 3s6-1.9 6-3v-5"/><path d="M22 9v5"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="m8.8 13.7-1.4 7.3L12 19l4.6 2-1.4-7.3"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c5 0 9 4.5 10 7a12.6 12.6 0 0 1-3.1 4.3M6.6 6.6A12.7 12.7 0 0 0 2 12c1 2.5 5 7 10 7a9.6 9.6 0 0 0 4.4-1.1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.83v1.5h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13v5.43h-4v-4.82c0-1.150-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.9h-4v-11Z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></symbol>
+</svg>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top gut">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Malak SalahElddin Ahmed, back to top"><span class="mono-mark" aria-hidden="true">MS</span>Malak SalahElddin</a>
+    <a class="brand" href="#top" aria-label="Malak SalahElddin Ahmed, back to top"><span class="mark" aria-hidden="true">MS</span>Malak SalahElddin</a>
     <nav aria-label="Main">
       <ul class="menu" id="menu">
         <li><a href="#experience">Experience</a></li>
@@ -356,11 +532,8 @@ code{font-family:ui-monospace,"Cascadia Code","SF Mono",Consolas,monospace;font-
         <li class="cv-item"><a class="btn primary" href="Malak_SalahElddin_Ahmed_CV.pdf" download>Download CV</a></li>
       </ul>
     </nav>
-    <a class="btn primary sm cv" href="Malak_SalahElddin_Ahmed_CV.pdf" download>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Download CV</a>
-    <button class="toggle" id="toggle" type="button" aria-controls="menu" aria-expanded="false" aria-label="Open menu">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
+    <a class="btn primary sm cv" href="Malak_SalahElddin_Ahmed_CV.pdf" download><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Download CV</a>
+    <button class="toggle" id="toggle" type="button" aria-controls="menu" aria-expanded="false" aria-label="Open menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
   </div>
 </header>
 
@@ -368,21 +541,21 @@ code{font-family:ui-monospace,"Cascadia Code","SF Mono",Consolas,monospace;font-
 <section class="hero gut" id="top" aria-labelledby="hero-title">
   <div class="wrap">
     <div>
-      <h1 id="hero-title">Malak SalahElddin Ahmed</h1>
-      <p class="role">Backend Engineer | .NET &amp; System Architecture</p>
-      <p class="lead">I build scalable backend systems, enterprise APIs, secure authentication flows, and business-critical workflows.</p>
-      <p class="sub">Right now I am the sole developer of a travel management platform running in production at Rowad Modern Engineering, built on ASP.NET Core (.NET 10), PostgreSQL and React.</p>
-      <div class="ctas">
-        <a class="btn primary" href="#projects">View My Projects</a>
-        <a class="btn mint" href="Malak_SalahElddin_Ahmed_CV.pdf" download>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Download CV</a>
-        <a class="btn quiet" href="#contact">Contact Me</a>
+      <p class="avail in d1"><span class="pulse" aria-hidden="true"></span>Software Engineer Intern at Rowad Modern Engineering</p>
+      <h1 id="hero-title" class="in">Malak SalahElddin Ahmed</h1>
+      <p class="role in d2">Backend Engineer <span class="sep" aria-hidden="true">|</span> .NET &amp; System Architecture</p>
+      <p class="lead in d3">I build scalable backend systems, enterprise APIs, secure authentication flows, and business-critical workflows.</p>
+      <p class="sub in d3">Right now I am the sole developer of a travel management platform running in production at Rowad Modern Engineering, built on ASP.NET Core (.NET 10), PostgreSQL and React.</p>
+      <div class="ctas in d4">
+        <a class="btn primary" href="#projects">View My Projects<svg class="ic" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
+        <a class="btn accent" href="Malak_SalahElddin_Ahmed_CV.pdf" download><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Download CV</a>
+        <a class="btn ghost" href="#contact">Contact Me</a>
       </div>
-      <p class="social"><a class="tlink" href="https://github.com/malaksalah162005-ctrl" rel="me noopener" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub</a><a class="tlink" href="https://linkedin.com/in/malak-salahelddin-1070a42b5" rel="me noopener" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.83v1.5h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13v5.43h-4v-4.82c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.9h-4v-11Z"/></svg>LinkedIn</a><span class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Cairo, Egypt, open to relocation</span></p>
+      <p class="social in d5"><a class="tlink" href="https://github.com/malaksalah162005-ctrl" rel="me noopener" target="_blank"><svg class="ic fill" aria-hidden="true"><use href="#i-gh"/></svg>GitHub</a><a class="tlink" href="https://linkedin.com/in/malak-salahelddin-1070a42b5" rel="me noopener" target="_blank"><svg class="ic fill" aria-hidden="true"><use href="#i-in"/></svg>LinkedIn</a><span class="loc"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Cairo, Egypt, open to relocation</span></p>
     </div>
 
-    <aside class="spec" aria-labelledby="spec-title">
-      <div class="spec-head"><h2 id="spec-title">Travel Management System</h2><span class="live">In production</span></div>
+    <aside class="spec in d6" aria-labelledby="spec-title">
+      <div class="spec-head"><h2 id="spec-title"><svg class="ic" aria-hidden="true"><use href="#i-server"/></svg>Travel Management System</h2><span class="live">In production</span></div>
       <dl>
         <div><dt>My role</dt><dd>Sole developer, Software Engineer Intern</dd></div>
         <div><dt>Stack</dt><dd>ASP.NET Core (.NET 10), EF Core, PostgreSQL, React</dd></div>
@@ -396,255 +569,297 @@ code{font-family:ui-monospace,"Cascadia Code","SF Mono",Consolas,monospace;font-
   </div>
 </section>
 
-<section class="band gut tint" id="experience" aria-labelledby="xp-title">
+<section class="band gut white" id="experience" aria-labelledby="xp-title">
   <div class="wrap">
-    <div class="head">
+    <div class="head" data-reveal>
+      <span class="kicker">Where I work now</span>
       <h2 id="xp-title">Experience</h2>
       <p>One developer, one production system: from the first migration to the people who depend on it.</p>
     </div>
 
     <article class="xp">
-      <div class="xp-top">
-        <div>
-          <h3>Software Engineer Intern</h3>
-          <p class="xp-org">Rowad Modern Engineering</p>
+      <div class="rail" data-reveal><span class="node" aria-hidden="true"></span><time datetime="2026-09">Sep 2026</time><span>Present</span></div>
+      <div class="xp-body" data-reveal>
+        <div class="xp-head">
+          <div>
+            <h3>Software Engineer Intern</h3>
+            <p class="xp-org"><svg class="ic" aria-hidden="true"><use href="#i-brief"/></svg>Rowad Modern Engineering</p>
+          </div>
+          <p class="xp-when"><b>September 2026 – Present</b>On-site</p>
         </div>
-        <p class="xp-when"><b>September 2026 – Present</b>On-site</p>
-      </div>
 
-      <p class="xp-summary">I design, build and run the company's internal Travel Management System on my own. Employees raise business-trip requests; travel coordinators cost and book them; business-unit heads, country managers and C-level approve them; HR and finance handle hotels, per diem and expenses. The system covers requests, approvals, flights, trains, hotels, expenses, notifications and reports.</p>
+        <p class="xp-summary">I design, build and run the company's internal Travel Management System on my own. Employees raise business-trip requests; travel coordinators cost and book them; business-unit heads, country managers and C-level approve them; HR and finance handle hotels, per diem and expenses. The system covers requests, approvals, flights, trains, hotels, expenses, notifications and reports.</p>
 
-      <div class="metrics" role="list" aria-label="Verified figures from the codebase">
-        <div class="metric" role="listitem"><b>159</b><span>REST endpoints</span></div>
-        <div class="metric" role="listitem"><b>39</b><span>entities</span></div>
-        <div class="metric" role="listitem"><b>68</b><span>EF Core migrations</span></div>
-        <div class="metric" role="listitem"><b>10+</b><span>roles</span></div>
-        <div class="metric" role="listitem"><b>30</b><span>permissions</span></div>
-        <div class="metric" role="listitem"><b>470+</b><span>xUnit tests</span></div>
-        <div class="metric" role="listitem"><b>110</b><span>React tests</span></div>
-      </div>
+        <ul class="hl" aria-label="Highlights">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg>Sole developer</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-workflow"/></svg>Multi-stage approval workflows</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg>SSO-ready sign-in</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>RBAC</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-server"/></svg>In production</li>
+        </ul>
 
-      <div class="xp-cols">
-        <div>
-          <h4>What I built</h4>
-          <ul class="ticks">
-            <li>The data model and API: 39 entities, 68 migrations and 159 endpoints on ASP.NET Core (.NET 10), EF Core and PostgreSQL, with trigram and accent-insensitive search.</li>
-            <li>The approval engine: costing, business-unit head, country manager and C-level stages, with domestic shortcuts, group requests, one thread per destination on multi-country trips, and re-approval when the booked cost exceeds the estimate by more than 20%.</li>
-            <li>Authorization for 10+ roles and 30 permissions: a custom permission handler with cached permission sets, plus one shared read scope so every list, report and total sees the same requests.</li>
-            <li>A hardened sign-in: JWT access and refresh tokens, BCrypt hashing, login throttling, rate-limited auth endpoints, CSRF checks for cookie sessions and magic-byte checks on uploads.</li>
-            <li>SSO-ready sign-in behind a feature flag: OpenID Connect with RS256-pinned JWKS validation, account linking or auto-provisioning, and a token revocation webhook, ready for the company identity provider.</li>
-            <li>Delivery: a 470+ test xUnit suite and 110 React tests ship with the system, with Docker Compose setups for development, regression testing and production, and an Arabic and English interface.</li>
-          </ul>
+        <div class="kpi" role="list" aria-label="Verified figures from the codebase">
+          <div class="metric" role="listitem"><b>159</b><span>REST endpoints</span></div>
+          <div class="metric" role="listitem"><b>39</b><span>entities</span></div>
+          <div class="metric" role="listitem"><b>68</b><span>EF Core migrations</span></div>
+          <div class="metric" role="listitem"><b>10<em>+</em></b><span>roles</span></div>
+          <div class="metric" role="listitem"><b>30</b><span>permissions</span></div>
+          <div class="metric" role="listitem"><b>470<em>+</em></b><span>xUnit tests</span></div>
+          <div class="metric" role="listitem"><b>110</b><span>React tests</span></div>
         </div>
-        <div>
-          <h4>Engineering challenges</h4>
-          <div class="challenges">
-            <div class="challenge"><b>One request, many routes</b><p>Trip type, the requester's seniority, group travel and multiple destinations each change the approval path. Stages are modelled explicitly and every decision is written to history.</p></div>
-            <div class="challenge"><b>Who can see what</b><p>Visibility follows a department hierarchy. A single read-scope definition is shared by every list and by analytics, so totals never disagree.</p></div>
-            <div class="challenge"><b>Swapping identity without touching controllers</b><p>SSO only answers "who is the user?". The API then issues its own tokens, so every role, permission and policy works unchanged.</p></div>
-            <div class="challenge"><b>Changing a live system safely</b><p>Integration tests run against real PostgreSQL in containers, and guard tests stop any suite from touching staging or production data.</p></div>
+
+        <div class="xp-cols">
+          <div>
+            <h4><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg>What I built</h4>
+            <ul class="ticks">
+              <li>The data model and API: 39 entities, 68 migrations and 159 endpoints on ASP.NET Core (.NET 10), EF Core and PostgreSQL, with trigram and accent-insensitive search.</li>
+              <li>The approval engine: costing, business-unit head, country manager and C-level stages, with domestic shortcuts, group requests, one thread per destination on multi-country trips, and re-approval when the booked cost exceeds the estimate by more than 20%.</li>
+              <li>Authorization for 10+ roles and 30 permissions: a custom permission handler with cached permission sets, plus one shared read scope so every list, report and total sees the same requests.</li>
+              <li>A hardened sign-in: JWT access and refresh tokens, BCrypt hashing, login throttling, rate-limited auth endpoints, CSRF checks for cookie sessions and magic-byte checks on uploads.</li>
+              <li>SSO-ready sign-in behind a feature flag: OpenID Connect with RS256-pinned JWKS validation, account linking or auto-provisioning, and a token revocation webhook, ready for the company identity provider.</li>
+              <li>Delivery: a 470+ test xUnit suite and 110 React tests ship with the system, with Docker Compose setups for development, regression testing and production, and an Arabic and English interface.</li>
+            </ul>
+          </div>
+          <div>
+            <h4><svg class="ic" aria-hidden="true"><use href="#i-cog"/></svg>Engineering challenges</h4>
+            <div class="challenges">
+              <div class="challenge"><b>One request, many routes</b><p>Trip type, the requester's seniority, group travel and multiple destinations each change the approval path. Stages are modelled explicitly and every decision is written to history.</p></div>
+              <div class="challenge"><b>Who can see what</b><p>Visibility follows a department hierarchy. A single read-scope definition is shared by every list and by analytics, so totals never disagree.</p></div>
+              <div class="challenge"><b>Swapping identity without touching controllers</b><p>SSO only answers "who is the user?". The API then issues its own tokens, so every role, permission and policy works unchanged.</p></div>
+              <div class="challenge"><b>Changing a live system safely</b><p>Integration tests run against real PostgreSQL in containers, and guard tests stop any suite from touching staging or production data.</p></div>
+            </div>
           </div>
         </div>
-      </div>
 
-      <p class="confidential">The source code belongs to the company and is not public. I can walk through the architecture and design decisions in an interview.</p>
+        <p class="confidential"><svg class="ic" aria-hidden="true"><use href="#i-eye-off"/></svg><span>The source code belongs to the company and is not public. I can walk through the architecture and design decisions in an interview.</span></p>
+      </div>
     </article>
   </div>
 </section>
 
 <section class="band gut" id="projects" aria-labelledby="proj-title">
   <div class="wrap">
-    <div class="head">
+    <div class="head" data-reveal>
+      <span class="kicker">Selected work</span>
       <h2 id="proj-title">Projects</h2>
       <p>An enterprise system in production and three full applications with public code.</p>
     </div>
 
-    <article class="featured" aria-labelledby="tms-title">
-      <div style="display:grid;gap:20px;align-content:start">
+    <article class="case" aria-labelledby="tms-title" data-reveal>
+      <div class="case-main">
         <ul class="tags"><li class="on">Enterprise</li><li>In production</li><li>Internship</li><li>Confidential code</li></ul>
         <div>
           <h3 id="tms-title">Travel Management System</h3>
-          <p class="muted" style="margin-top:8px">Rowad Modern Engineering, September 2026 – Present</p>
+          <p class="meta">Rowad Modern Engineering, September 2026 – Present</p>
         </div>
-        <p>An internal platform that takes a business trip from request to approval, booking and expense settlement, with live exchange rates, email notifications and reports for management.</p>
+        <p class="case-desc">An internal platform that takes a business trip from request to approval, booking and expense settlement, with live exchange rates, email notifications and reports for management.</p>
         <details class="more auto-open">
-          <summary><span class="show">Show details</span><span class="hide">Hide details</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <summary><span class="show">Show details</span><span class="hide">Hide details</span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
           <dl class="facts">
-          <div><dt>My role</dt><dd>Sole developer: data model, API, auth, workflows, tests and deployment setup.</dd></div>
-          <div><dt>Architecture</dt><dd>Layered .NET solution: API, Infrastructure and Domain projects, plus a test project that hosts the API in-process.</dd></div>
-          <div><dt>Backend</dt><dd>ASP.NET Core (.NET 10), EF Core with Npgsql, JWT and refresh tokens, BCrypt, permission-based authorization, rate limiting, health checks.</dd></div>
-          <div><dt>Data and integrations</dt><dd>PostgreSQL with pg_trgm and unaccent search, SMTP email, live exchange rates, Excel import, OpenID Connect (feature-flagged).</dd></div>
-          <div><dt>Key features</dt><dd>Multi-stage approvals, flights, trains and hotels, expenses with receipts and finance review, per diem, notifications, analytics, Arabic and English interface, Android build with Capacitor.</dd></div>
-        </dl>
+            <div><dt>My role</dt><dd>Sole developer: data model, API, auth, workflows, tests and deployment setup.</dd></div>
+            <div><dt>Architecture</dt><dd>Layered .NET solution: API, Infrastructure and Domain projects, plus a test project that hosts the API in-process.</dd></div>
+            <div><dt>Backend</dt><dd>ASP.NET Core (.NET 10), EF Core with Npgsql, JWT and refresh tokens, BCrypt, permission-based authorization, rate limiting, health checks.</dd></div>
+            <div><dt>Data and integrations</dt><dd>PostgreSQL with pg_trgm and unaccent search, SMTP email, live exchange rates, Excel import, OpenID Connect (feature-flagged).</dd></div>
+            <div><dt>Key features</dt><dd>Multi-stage approvals, flights, trains and hotels, expenses with receipts and finance review, per diem, notifications, analytics, Arabic and English interface, Android build with Capacitor.</dd></div>
+          </dl>
         </details>
       </div>
-      <div class="stack" aria-label="Solution structure">
-        <div class="layer"><b>React client</b><span>Arabic and English UI, 110 tests</span></div>
-        <div class="down" aria-hidden="true">↓ HTTPS, JWT</div>
-        <div class="layer"><b>TravelManagement.API</b><span>30 controllers, auth services, read scopes, policies</span></div>
-        <div class="down" aria-hidden="true">↓</div>
-        <div class="layer"><b>TravelManagement.Infrastructure</b><span>DbContext, 39 configurations, migrations, seeders</span></div>
-        <div class="down" aria-hidden="true">↓</div>
-        <div class="layer core"><b>TravelManagement.Domain</b><span>Entities and the permission catalogue</span></div>
-        <div class="down" aria-hidden="true">↕</div>
-        <div class="layer"><b>PostgreSQL</b><span>Trigram and unaccent search indexes</span></div>
+      <div class="case-side" aria-label="Solution structure">
+        <p class="side-title"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg>Solution structure</p>
+        <div class="stack">
+          <div class="layer"><b>React client</b><span>Arabic and English UI, 110 tests</span></div>
+          <div class="down" aria-hidden="true">↓ HTTPS, JWT</div>
+          <div class="layer"><b>TravelManagement.API</b><span>30 controllers, auth services, read scopes, policies</span></div>
+          <div class="down" aria-hidden="true">↓</div>
+          <div class="layer"><b>TravelManagement.Infrastructure</b><span>DbContext, 39 configurations, migrations, seeders</span></div>
+          <div class="down" aria-hidden="true">↓</div>
+          <div class="layer core"><b>TravelManagement.Domain</b><span>Entities and the permission catalogue</span></div>
+          <div class="down" aria-hidden="true">↕</div>
+          <div class="layer"><b>PostgreSQL</b><span>Trigram and unaccent search indexes</span></div>
+        </div>
       </div>
     </article>
 
-    <div class="carousel" id="carousel" role="region" aria-roledescription="carousel" aria-label="Projects with public code">
+    <div class="carousel" id="carousel" role="region" aria-roledescription="carousel" aria-label="Projects with public code" data-reveal>
       <div class="car-bar">
         <h3 class="car-title">Projects with public code</h3>
         <div class="car-ctrl">
-          <button class="car-btn" type="button" id="carPlay" aria-label="Pause automatic slides" aria-pressed="false"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg></button>
+          <button class="car-btn" type="button" id="carPlay" aria-label="Pause automatic slides" aria-pressed="false"><svg class="ic fill i-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="ic fill i-play" aria-hidden="true"><use href="#i-play"/></svg></button>
           <span class="car-count" id="carCount" aria-live="polite">1 / 3</span>
-          <button class="car-btn" type="button" id="carPrev" aria-label="Previous project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
-          <button class="car-btn" type="button" id="carNext" aria-label="Next project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+          <button class="car-btn" type="button" id="carPrev" aria-label="Previous project"><svg class="ic" aria-hidden="true"><use href="#i-prev"/></svg></button>
+          <button class="car-btn" type="button" id="carNext" aria-label="Next project"><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
         </div>
       </div>
-    <div class="cards" id="track" tabindex="0" aria-label="Project slides">
-      <article class="proj" aria-labelledby="atelier-title">
-        <div class="proj-preview">
-          <p class="pv-title">Clean Architecture</p>
-          <ol class="pv-stack" aria-label="Clean Architecture layers">
-            <li>API</li><li class="pv-arrow" aria-hidden="true">↓</li><li>Application</li><li class="pv-arrow" aria-hidden="true">↓</li><li class="core">Domain</li><li class="pv-arrow" aria-hidden="true">↑</li><li>Infrastructure</li>
-          </ol>
-          <ul class="pv-pills" aria-label="Integrations"><li>SQL Server</li><li>Redis</li><li>Stripe</li></ul>
-          <div class="figrow"><div><b>19</b><span>endpoints</span></div><div><b>5</b><span>controllers</span></div><div><b>2</b><span>databases</span></div></div>
-        </div>
-        <div class="proj-main">
-          <div class="proj-head">
-            <div>
-              <h3 id="atelier-title">ATELIER</h3>
-              <p class="proj-meta">Full-stack e-commerce platform, Route Academy capstone, June – August 2026</p>
+      <div class="cards" id="track" tabindex="0" aria-label="Project slides">
+        <article class="proj" aria-labelledby="atelier-title">
+          <div class="proj-preview">
+            <p class="pv-title"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg>Clean Architecture</p>
+            <ol class="pv-stack" aria-label="Clean Architecture layers">
+              <li>API</li><li class="pv-arrow" aria-hidden="true">↓</li><li>Application</li><li class="pv-arrow" aria-hidden="true">↓</li><li class="core">Domain</li><li class="pv-arrow" aria-hidden="true">↑</li><li>Infrastructure</li>
+            </ol>
+            <ul class="pv-pills" aria-label="Integrations"><li>SQL Server</li><li>Redis</li><li>Stripe</li></ul>
+            <div class="figrow"><div><b>19</b><span>endpoints</span></div><div><b>5</b><span>controllers</span></div><div><b>2</b><span>databases</span></div></div>
+          </div>
+          <div class="proj-main">
+            <div class="proj-head">
+              <div>
+                <h3 id="atelier-title">ATELIER</h3>
+                <p class="proj-meta">Full-stack e-commerce platform, Route Academy capstone, June – August 2026</p>
+              </div>
+              <a class="btn ghost sm gh" href="https://github.com/malaksalah162005-ctrl/ECommerce_Atelier" target="_blank" rel="noopener"><svg class="ic fill" aria-hidden="true"><use href="#i-gh"/></svg>GitHub repository<svg class="ic ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
             </div>
-            <a class="btn quiet sm gh" href="https://github.com/malaksalah162005-ctrl/ECommerce_Atelier" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub repository<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+            <ul class="tech" aria-label="Main technologies"><li>ASP.NET Core 9</li><li>EF Core</li><li>SQL Server</li><li>Redis</li><li>Stripe</li><li>React</li></ul>
+            <p class="proj-desc">A fashion store with a Clean Architecture ASP.NET Core 9 API and a React storefront: authentication, catalogue, basket, checkout, orders and Stripe payments.</p>
+            <dl class="facts">
+              <div><dt>My role</dt><dd>Designed and built the API and the React storefront as my capstone.</dd></div>
+              <div><dt>Architecture</dt><dd>Clean Architecture with contracts in Domain; Generic Repository, Unit of Work, Specification and Result patterns; AutoMapper profiles.</dd></div>
+              <div><dt>Backend</dt><dd>ASP.NET Core 9, EF Core, ASP.NET Core Identity, JWT, Swagger.</dd></div>
+              <div><dt>Data and integrations</dt><dd>SQL Server (store and identity databases), Redis, Stripe.</dd></div>
+            </dl>
+            <details class="more">
+              <summary><span class="show">Show details</span><span class="hide">Hide details</span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+              <div class="proj-lists">
+                <div class="sublist"><h4>Key features</h4><ul>
+                  <li>Register and sign in with JWT, saved delivery address</li>
+                  <li>Catalogue with search, brand and type filters, sorting and pagination</li>
+                  <li>Basket, checkout with delivery methods, order history</li>
+                  <li>Card payments through Stripe</li>
+                </ul></div>
+                <div class="sublist"><h4>Engineering decisions</h4><ul>
+                  <li>Search, brand and type filters, sorting and pagination composed as specifications instead of ad-hoc queries.</li>
+                  <li>Baskets live in Redis; catalogue responses are cached by a custom action filter, keeping cache logic out of controllers.</li>
+                  <li>Stripe payment intents, with a webhook that verifies Stripe's signature before trusting any payment event.</li>
+                </ul></div>
+              </div>
+            </details>
           </div>
-          <p class="proj-desc">A fashion store with a Clean Architecture ASP.NET Core 9 API and a React storefront: authentication, catalogue, basket, checkout, orders and Stripe payments.</p>
-          <dl class="facts">
-            <div><dt>My role</dt><dd>Designed and built the API and the React storefront as my capstone.</dd></div>
-            <div><dt>Architecture</dt><dd>Clean Architecture with contracts in Domain; Generic Repository, Unit of Work, Specification and Result patterns; AutoMapper profiles.</dd></div>
-            <div><dt>Backend</dt><dd>ASP.NET Core 9, EF Core, ASP.NET Core Identity, JWT, Swagger.</dd></div>
-            <div><dt>Data and integrations</dt><dd>SQL Server (store and identity databases), Redis, Stripe.</dd></div>
-          </dl>
-          <details class="more">
-            <summary><span class="show">Show details</span><span class="hide">Hide details</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-            <div class="proj-lists">
-            <div class="sublist"><h4>Key features</h4><ul>
-              <li>Register and sign in with JWT, saved delivery address</li>
-              <li>Catalogue with search, brand and type filters, sorting and pagination</li>
-              <li>Basket, checkout with delivery methods, order history</li>
-              <li>Card payments through Stripe</li>
-            </ul></div>
-            <div class="sublist"><h4>Engineering decisions</h4><ul>
-              <li>Search, brand and type filters, sorting and pagination composed as specifications instead of ad-hoc queries.</li>
-              <li>Baskets live in Redis; catalogue responses are cached by a custom action filter, keeping cache logic out of controllers.</li>
-              <li>Stripe payment intents, with a webhook that verifies Stripe's signature before trusting any payment event.</li>
-            </ul></div>
-          </div>
-          </details>
-        </div>
-      </article>
+        </article>
 
-      <article class="proj flip" aria-labelledby="eventra-title">
-        <div class="proj-preview">
-          <p class="pv-title">Event lifecycle</p>
-          <ol class="pv-track" aria-label="Event lifecycle">
-            <li>Draft</li><li>Pending approval</li><li>Approved or rejected</li><li class="core">Completed or cancelled</li>
-          </ol>
-          <ul class="pv-pills" aria-label="Real-time and check-in"><li>SignalR</li><li>QR check-in</li><li>JWT</li></ul>
-          <div class="figrow"><div><b>46</b><span>endpoints</span></div><div><b>11</b><span>entities</span></div><div><b>6</b><span>students, I led back end</span></div></div>
-        </div>
-        <div class="proj-main">
-          <div class="proj-head">
-            <div>
-              <h3 id="eventra-title">Eventra</h3>
-              <p class="proj-meta">Event management and ticketing, university Software Engineering project, January – April 2026</p>
+        <article class="proj flip" aria-labelledby="eventra-title">
+          <div class="proj-preview">
+            <p class="pv-title"><svg class="ic" aria-hidden="true"><use href="#i-workflow"/></svg>Event lifecycle</p>
+            <ol class="pv-track" aria-label="Event lifecycle">
+              <li>Draft</li><li>Pending approval</li><li>Approved or rejected</li><li class="core">Completed or cancelled</li>
+            </ol>
+            <ul class="pv-pills" aria-label="Real-time and check-in"><li>SignalR</li><li>QR check-in</li><li>JWT</li></ul>
+            <div class="figrow"><div><b>46</b><span>endpoints</span></div><div><b>11</b><span>entities</span></div><div><b>6</b><span>students, I led back end</span></div></div>
+          </div>
+          <div class="proj-main">
+            <div class="proj-head">
+              <div>
+                <h3 id="eventra-title">Eventra</h3>
+                <p class="proj-meta">Event management and ticketing, university Software Engineering project, January – April 2026</p>
+              </div>
+              <a class="btn ghost sm gh" href="https://github.com/malaksalah162005-ctrl/Eventra-1" target="_blank" rel="noopener"><svg class="ic fill" aria-hidden="true"><use href="#i-gh"/></svg>GitHub repository<svg class="ic ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
             </div>
-            <a class="btn quiet sm gh" href="https://github.com/malaksalah162005-ctrl/Eventra-1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub repository<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+            <ul class="tech" aria-label="Main technologies"><li>ASP.NET Core 8</li><li>SignalR</li><li>JWT</li><li>BCrypt</li><li>SQL Server</li><li>React</li></ul>
+            <p class="proj-desc">Organisers create events, admins approve them and participants buy tickets, review and save favourites, with live notifications and QR check-in at the door.</p>
+            <dl class="facts">
+              <div><dt>My role</dt><dd>Backend Lead in a team of six, owning API design and back-end delivery.</dd></div>
+              <div><dt>Architecture</dt><dd>Controllers, services and repositories (generic plus entity-specific), DTOs and a ServiceResult pattern.</dd></div>
+              <div><dt>Backend</dt><dd>ASP.NET Core 8 Web API, EF Core, SQL Server, JWT, BCrypt, SignalR, Swagger.</dd></div>
+            </dl>
+            <details class="more">
+              <summary><span class="show">Show details</span><span class="hide">Hide details</span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+              <div class="proj-lists">
+                <div class="sublist"><h4>Key features</h4><ul>
+                  <li>Event creation and editing with categories and attachments</li>
+                  <li>Admin approval or rejection with a reason</li>
+                  <li>Ticket purchase, QR tickets and check-in scanning</li>
+                  <li>Reviews, favourites and live notifications</li>
+                </ul></div>
+                <div class="sublist"><h4>Engineering decisions</h4><ul>
+                  <li>Role-based access for admins, organisers and participants across 7 controllers.</li>
+                  <li>A SignalR notification hub authenticated with the same JWT, pushing approvals and ticket updates live.</li>
+                  <li>QR-code tickets checked in by organisers, feeding per-event analytics: revenue, tickets sold, check-in rate and ratings.</li>
+                </ul></div>
+              </div>
+            </details>
           </div>
-          <p class="proj-desc">Organisers create events, admins approve them and participants buy tickets, review and save favourites, with live notifications and QR check-in at the door.</p>
-          <dl class="facts">
-            <div><dt>My role</dt><dd>Backend Lead in a team of six, owning API design and back-end delivery.</dd></div>
-            <div><dt>Architecture</dt><dd>Controllers, services and repositories (generic plus entity-specific), DTOs and a ServiceResult pattern.</dd></div>
-            <div><dt>Backend</dt><dd>ASP.NET Core 8 Web API, EF Core, SQL Server, JWT, BCrypt, SignalR, Swagger.</dd></div>
-          </dl>
-          <details class="more">
-            <summary><span class="show">Show details</span><span class="hide">Hide details</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-            <div class="proj-lists">
-            <div class="sublist"><h4>Key features</h4><ul>
-              <li>Event creation and editing with categories and attachments</li>
-              <li>Admin approval or rejection with a reason</li>
-              <li>Ticket purchase, QR tickets and check-in scanning</li>
-              <li>Reviews, favourites and live notifications</li>
-            </ul></div>
-            <div class="sublist"><h4>Engineering decisions</h4><ul>
-              <li>Role-based access for admins, organisers and participants across 7 controllers.</li>
-              <li>A SignalR notification hub authenticated with the same JWT, pushing approvals and ticket updates live.</li>
-              <li>QR-code tickets checked in by organisers, feeding per-event analytics: revenue, tickets sold, check-in rate and ratings.</li>
-            </ul></div>
-          </div>
-          </details>
-        </div>
-      </article>
+        </article>
 
-      <article class="proj" aria-labelledby="gym-title">
-        <div class="proj-preview">
-          <p class="pv-title">N-Tier layers</p>
-          <ol class="pv-stack" aria-label="N-Tier layers">
-            <li>Presentation (MVC)</li><li class="pv-arrow" aria-hidden="true">↓</li><li>Business logic</li><li class="pv-arrow" aria-hidden="true">↓</li><li class="core">Data access</li>
-          </ol>
-          <ul class="pv-pills" aria-label="Data and security"><li>SQL Server</li><li>Identity</li></ul>
-          <div class="figrow"><div><b>8</b><span>entities</span></div><div><b>8</b><span>controllers</span></div><div><b>5</b><span>failed logins lock an account</span></div></div>
-        </div>
-        <div class="proj-main">
-          <div class="proj-head">
-            <div>
-              <h3 id="gym-title">Gym Management System</h3>
-              <p class="proj-meta">Members, trainers, sessions and bookings, Route Academy project, May – July 2026</p>
+        <article class="proj" aria-labelledby="gym-title">
+          <div class="proj-preview">
+            <p class="pv-title"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg>N-Tier layers</p>
+            <ol class="pv-stack" aria-label="N-Tier layers">
+              <li>Presentation (MVC)</li><li class="pv-arrow" aria-hidden="true">↓</li><li>Business logic</li><li class="pv-arrow" aria-hidden="true">↓</li><li class="core">Data access</li>
+            </ol>
+            <ul class="pv-pills" aria-label="Data and security"><li>SQL Server</li><li>Identity</li></ul>
+            <div class="figrow"><div><b>8</b><span>entities</span></div><div><b>8</b><span>controllers</span></div><div><b>5</b><span>failed logins lock an account</span></div></div>
+          </div>
+          <div class="proj-main">
+            <div class="proj-head">
+              <div>
+                <h3 id="gym-title">Gym Management System</h3>
+                <p class="proj-meta">Members, trainers, sessions and bookings, Route Academy project, May – July 2026</p>
+              </div>
+              <a class="btn ghost sm gh" href="https://github.com/malaksalah162005-ctrl/GymManagement_Final" target="_blank" rel="noopener"><svg class="ic fill" aria-hidden="true"><use href="#i-gh"/></svg>GitHub repository<svg class="ic ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
             </div>
-            <a class="btn quiet sm gh" href="https://github.com/malaksalah162005-ctrl/GymManagement_Final" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub repository<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+            <ul class="tech" aria-label="Main technologies"><li>ASP.NET Core MVC</li><li>EF Core</li><li>SQL Server</li><li>Identity</li><li>AutoMapper</li></ul>
+            <p class="proj-desc">An ASP.NET Core MVC application for running a gym: members with health records, trainers, plans and memberships, sessions, bookings and attendance.</p>
+            <dl class="facts">
+              <div><dt>My role</dt><dd>Designed and built the MVC application, its business layer and database.</dd></div>
+              <div><dt>Architecture</dt><dd>3-layer N-Tier (PL, BLL, DAL) with generic Repository and Unit of Work, view models and AutoMapper.</dd></div>
+              <div><dt>Database design</dt><dd>SQL Server with Fluent API configurations, migrations and JSON-based seeding for plans.</dd></div>
+              <div><dt>Security</dt><dd>ASP.NET Core Identity with a SuperAdmin role and account lockout.</dd></div>
+            </dl>
+            <details class="more">
+              <summary><span class="show">Show details</span><span class="hide">Hide details</span><svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+              <div class="proj-lists">
+                <div class="sublist"><h4>Key features</h4><ul>
+                  <li>Members with health records and photos</li>
+                  <li>Trainers, plans and memberships</li>
+                  <li>Sessions by category with capacity, bookings and attendance</li>
+                  <li>Dashboard of members, trainers and session status</li>
+                </ul></div>
+                <div class="sublist"><h4>Business rules in the service layer</h4><ul>
+                  <li>A booking needs an active membership, a free place in the session and no duplicate booking.</li>
+                  <li>Sessions that have started can no longer be booked or cancelled; attendance is marked per booking.</li>
+                  <li>Photo uploads are validated with a 5 MB limit; a dashboard shows active members and session status.</li>
+                </ul></div>
+              </div>
+            </details>
           </div>
-          <p class="proj-desc">An ASP.NET Core MVC application for running a gym: members with health records, trainers, plans and memberships, sessions, bookings and attendance.</p>
-          <dl class="facts">
-            <div><dt>My role</dt><dd>Designed and built the MVC application, its business layer and database.</dd></div>
-            <div><dt>Architecture</dt><dd>3-layer N-Tier (PL, BLL, DAL) with generic Repository and Unit of Work, view models and AutoMapper.</dd></div>
-            <div><dt>Database design</dt><dd>SQL Server with Fluent API configurations, migrations and JSON-based seeding for plans.</dd></div>
-            <div><dt>Security</dt><dd>ASP.NET Core Identity with a SuperAdmin role and account lockout.</dd></div>
-          </dl>
-          <details class="more">
-            <summary><span class="show">Show details</span><span class="hide">Hide details</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-            <div class="proj-lists">
-            <div class="sublist"><h4>Key features</h4><ul>
-              <li>Members with health records and photos</li>
-              <li>Trainers, plans and memberships</li>
-              <li>Sessions by category with capacity, bookings and attendance</li>
-              <li>Dashboard of members, trainers and session status</li>
-            </ul></div>
-            <div class="sublist"><h4>Business rules in the service layer</h4><ul>
-              <li>A booking needs an active membership, a free place in the session and no duplicate booking.</li>
-              <li>Sessions that have started can no longer be booked or cancelled; attendance is marked per booking.</li>
-              <li>Photo uploads are validated with a 5 MB limit; a dashboard shows active members and session status.</li>
-            </ul></div>
-          </div>
-          </details>
-        </div>
-      </article>
-    </div>
+        </article>
+      </div>
       <div class="dots" id="carDots" role="group" aria-label="Choose a project"></div>
     </div>
   </div>
 </section>
 
-<section class="band gut eng" id="engineering" aria-labelledby="eng-title">
+<section class="navy gut arch-band band" id="engineering" aria-labelledby="eng-title">
   <div class="wrap">
-    <div class="head">
-      <h2 id="eng-title">How I engineer backends</h2>
+    <div class="head" data-reveal>
+      <span class="kicker">API architecture</span>
+      <h2 id="eng-title" style="color:#fff">How I engineer backends</h2>
       <p>Every diagram here is drawn from the code of my own projects: the real layers, the real middleware order and the real workflow.</p>
     </div>
+    <div data-reveal>
+      <div class="flow-title">
+        <h3>Request lifecycle</h3>
+        <p>Travel Management System API, grouped into five stages</p>
+      </div>
+      <ol class="flowmap" aria-label="Request lifecycle in five stages">
+        <li class="fnode"><span class="fic"><svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg></span><span class="fstep">Stage 1</span><b>React client</b><ul><li>Arabic and English UI</li><li>HTTPS with JWT or session cookie</li></ul></li>
+        <li class="wire" aria-hidden="true"><i></i></li>
+        <li class="fnode"><span class="fic"><svg class="ic" aria-hidden="true"><use href="#i-route"/></svg></span><span class="fstep">Stage 2</span><b>API layer</b><ul><li>Forwarded headers</li><li>Compression, HTTPS, CORS</li><li>Rate limiter</li></ul></li>
+        <li class="wire" aria-hidden="true"><i></i></li>
+        <li class="fnode"><span class="fic"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></span><span class="fstep">Stage 3</span><b>Authentication and authorization</b><ul><li>JWT bearer or session cookie</li><li>CSRF check, password-change gate</li><li>Role policies and the permission handler</li></ul></li>
+        <li class="wire" aria-hidden="true"><i></i></li>
+        <li class="fnode"><span class="fic"><svg class="ic" aria-hidden="true"><use href="#i-cog"/></svg></span><span class="fstep">Stage 4</span><b>Business logic</b><ul><li>Controllers and services</li><li>Read scope on every request query</li><li>Approval workflow</li></ul></li>
+        <li class="wire" aria-hidden="true"><i></i></li>
+        <li class="fnode end"><span class="fic"><svg class="ic" aria-hidden="true"><use href="#i-db"/></svg></span><span class="fstep">Stage 5</span><b>Database and external services</b><ul><li>PostgreSQL through EF Core</li><li>SMTP email, live exchange rates</li><li>OpenID Connect (feature-flagged)</li></ul></li>
+      </ol>
+      <p class="flow-note"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span>A summary of the real middleware order in the Travel Management System's Program.cs. The full eleven-step order is in the request lifecycle panel below.</span></p>
+    </div>
+  </div>
+</section>
 
+<section class="band gut eng-panels" aria-label="Engineering diagrams">
+  <div class="wrap">
     <div class="diagrams">
-      <article class="panel full" aria-labelledby="arch-title">
-        <h3 id="arch-title">Backend architecture</h3>
+      <article class="panel full" aria-labelledby="arch-title" data-reveal>
+        <h3 id="arch-title"><span class="pic"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg></span>Backend architecture</h3>
         <p>Two structures I have shipped: strict Clean Architecture when the domain should stay independent, and a pragmatic layered solution when one developer has to move fast on a large system.</p>
         <div class="duo">
           <div class="arch">
@@ -676,8 +891,8 @@ code{font-family:ui-monospace,"Cascadia Code","SF Mono",Consolas,monospace;font-
         </div>
       </article>
 
-      <article class="panel" aria-labelledby="life-title">
-        <h3 id="life-title">Request lifecycle</h3>
+      <article class="panel" aria-labelledby="life-title" data-reveal>
+        <h3 id="life-title"><span class="pic"><svg class="ic" aria-hidden="true"><use href="#i-route"/></svg></span>Request lifecycle</h3>
         <p>The middleware order of the Travel Management System API, top to bottom.</p>
         <ol class="pipe">
           <li class="phase" aria-hidden="true">Transport</li>
@@ -697,8 +912,8 @@ code{font-family:ui-monospace,"Cascadia Code","SF Mono",Consolas,monospace;font-
         </ol>
       </article>
 
-      <article class="panel" aria-labelledby="auth-title">
-        <h3 id="auth-title">Authentication flow</h3>
+      <article class="panel" aria-labelledby="auth-title" data-reveal>
+        <h3 id="auth-title"><span class="pic"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg></span>Authentication flow</h3>
         <p>Two ways in, one way of deciding what a user may do.</p>
         <div class="lanes">
           <div class="lane">
@@ -726,8 +941,8 @@ code{font-family:ui-monospace,"Cascadia Code","SF Mono",Consolas,monospace;font-
         </ol>
       </article>
 
-      <article class="panel full" aria-labelledby="wf-title">
-        <h3 id="wf-title">Approval workflow</h3>
+      <article class="panel full" aria-labelledby="wf-title" data-reveal>
+        <h3 id="wf-title"><span class="pic"><svg class="ic" aria-hidden="true"><use href="#i-workflow"/></svg></span>Approval workflow</h3>
         <p>How a travel request moves through the Travel Management System. Each decision is recorded in the request's history and the requester is notified.</p>
         <div class="wf">
           <ol class="wf-main">
@@ -748,8 +963,8 @@ code{font-family:ui-monospace,"Cascadia Code","SF Mono",Consolas,monospace;font-
         </div>
       </article>
 
-      <article class="panel full" aria-labelledby="test-title">
-        <h3 id="test-title">Testing strategy</h3>
+      <article class="panel full" aria-labelledby="test-title" data-reveal>
+        <h3 id="test-title"><span class="pic"><svg class="ic" aria-hidden="true"><use href="#i-flask"/></svg></span>Testing strategy</h3>
         <p>The suites that ship with the Travel Management System, from fast feedback to production parity.</p>
         <div class="tests">
           <div class="tier"><b>Workflow and access rules</b><span>Approval paths, request lifecycle, RBAC matrix, upload security</span><em>xUnit</em></div>
@@ -765,9 +980,10 @@ code{font-family:ui-monospace,"Cascadia Code","SF Mono",Consolas,monospace;font-
   </div>
 </section>
 
-<section class="band gut" id="skills" aria-labelledby="skills-title">
+<section class="band gut white" id="skills" aria-labelledby="skills-title">
   <div class="wrap">
-    <div class="head">
+    <div class="head" data-reveal>
+      <span class="kicker">Technical catalogue</span>
       <h2 id="skills-title">Technical skills</h2>
       <p>Grouped by how I use them, and each one backed by a project above.</p>
     </div>
@@ -775,42 +991,45 @@ code{font-family:ui-monospace,"Cascadia Code","SF Mono",Consolas,monospace;font-
   </div>
 </section>
 
-<section class="band gut tint" id="education" aria-labelledby="edu-title">
+<section class="band gut soft" id="education" aria-labelledby="edu-title">
   <div class="wrap">
-    <div class="head"><h2 id="edu-title">Education and training</h2></div>
+    <div class="head" data-reveal><span class="kicker">Foundations</span><h2 id="edu-title">Education and training</h2></div>
     <div class="edu">
-      <div class="edu-card uni">
+      <article class="degree" data-reveal>
+        <span class="dic"><svg class="ic" aria-hidden="true"><use href="#i-cap"/></svg></span>
         <h3>Helwan University</h3>
-        <p class="degree">B.Sc. in Computer Science &amp; AI, Information Systems major</p>
+        <p class="degree-name">B.Sc. in Computer Science &amp; AI, Information Systems major</p>
         <dl class="edu-facts">
           <div><dt>Years</dt><dd>2023 – 2027 (expected)</dd></div>
           <div><dt>GPA</dt><dd><b>3.5</b> / 4.0 (Excellent)</dd></div>
         </dl>
-      </div>
-      <div class="edu-card">
-        <h3 class="edu-sub">Training</h3>
-        <div class="trow"><span><b>Backend .NET Diploma</b>, Route Academy</span><time>Nov 2025 – Aug 2026</time></div>
-        <div class="trow"><span><b>Software Development Diploma (DEPI)</b>, Ministry of Communications &amp; IT</span><time>Nov 2025 – Jun 2026</time></div>
-        <div class="trow"><span><b>Web Development Fundamentals</b>, Sprints</span><time>Aug 2025 – Oct 2025</time></div>
-        <div class="trow"><span><b>Languages</b>: Arabic (native), English (fluent)</span></div>
+      </article>
+      <div class="train" data-reveal>
+        <h3><svg class="ic" aria-hidden="true"><use href="#i-award"/></svg>Training</h3>
+        <ol class="tline">
+          <li><span><b>Backend .NET Diploma</b>, Route Academy</span><time>Nov 2025 – Aug 2026</time></li>
+          <li><span><b>Software Development Diploma (DEPI)</b>, Ministry of Communications &amp; IT</span><time>Nov 2025 – Jun 2026</time></li>
+          <li><span><b>Web Development Fundamentals</b>, Sprints</span><time>Aug 2025 – Oct 2025</time></li>
+        </ol>
+        <p class="langs"><b>Languages</b>: Arabic (native), English (fluent)</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="band gut contact" id="contact" aria-labelledby="contact-title">
+<section class="band gut navy contact" id="contact" aria-labelledby="contact-title">
   <div class="wrap">
-    <div>
-      <h2 id="contact-title">Hiring a backend .NET engineer?</h2>
+    <div data-reveal>
+      <span class="kicker">Contact</span>
+      <h2 id="contact-title" style="margin-top:14px">Hiring a backend .NET engineer?</h2>
       <p>I am open to backend roles in Egypt, the GCC and internationally. Email is the fastest way to reach me.</p>
-      <a class="mail" href="mailto:malaksalah162005@gmail.com">malaksalah162005@gmail.com</a>
+      <a class="mail" href="mailto:malaksalah162005@gmail.com"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>malaksalah162005@gmail.com</a>
     </div>
-    <div class="ctas" style="margin-top:0">
-      <a class="btn primary" href="mailto:malaksalah162005@gmail.com">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email me</a>
-      <a class="btn" href="Malak_SalahElddin_Ahmed_CV.pdf" download>Download CV</a>
-      <a class="btn" href="https://linkedin.com/in/malak-salahelddin-1070a42b5" target="_blank" rel="me noopener">LinkedIn</a>
-      <a class="btn" href="https://github.com/malaksalah162005-ctrl" target="_blank" rel="me noopener">GitHub</a>
+    <div class="ctas" data-reveal>
+      <a class="btn accent" href="mailto:malaksalah162005@gmail.com"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Email me</a>
+      <a class="btn" href="Malak_SalahElddin_Ahmed_CV.pdf" download><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Download CV</a>
+      <a class="btn" href="https://linkedin.com/in/malak-salahelddin-1070a42b5" target="_blank" rel="me noopener"><svg class="ic fill" aria-hidden="true"><use href="#i-in"/></svg>LinkedIn</a>
+      <a class="btn" href="https://github.com/malaksalah162005-ctrl" target="_blank" rel="me noopener"><svg class="ic fill" aria-hidden="true"><use href="#i-gh"/></svg>GitHub</a>
     </div>
   </div>
 </section>
@@ -818,33 +1037,32 @@ code{font-family:ui-monospace,"Cascadia Code","SF Mono",Consolas,monospace;font-
 
 <footer class="foot gut">
   <div class="wrap foot-top">
-    <div class="foot-brand"><span class="mono-mark" aria-hidden="true">MS</span><div><b>Malak SalahElddin Ahmed</b><span>Backend Engineer | .NET &amp; System Architecture</span></div></div>
+    <div class="foot-brand"><span class="mark" aria-hidden="true">MS</span><div><b>Malak SalahElddin Ahmed</b><span>Backend Engineer | .NET &amp; System Architecture</span></div></div>
     <nav aria-label="Footer">
-      <a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#engineering">Engineering</a><a href="#contact">Contact</a><a href="https://github.com/malaksalah162005-ctrl" target="_blank" rel="me noopener">GitHub</a><a href="https://linkedin.com/in/malak-salahelddin-1070a42b5" target="_blank" rel="me noopener">LinkedIn</a>
+      <a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#engineering">Engineering</a><a href="#contact">Contact</a><a href="https://github.com/malaksalah162005-ctrl" target="_blank" rel="me noopener"><svg class="ic fill" aria-hidden="true"><use href="#i-gh"/></svg>GitHub</a><a href="https://linkedin.com/in/malak-salahelddin-1070a42b5" target="_blank" rel="me noopener"><svg class="ic fill" aria-hidden="true"><use href="#i-in"/></svg>LinkedIn</a>
     </nav>
   </div>
   <div class="wrap foot-base">
     <span>© 2026 Malak SalahElddin Ahmed, Backend Engineer (.NET)</span>
-    <a class="totop" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    <a class="totop" href="#top">Back to top <svg class="ic" aria-hidden="true"><use href="#i-up"/></svg></a>
   </div>
 </footer>
 
 <script>
 {
   const skills = [
-    ['Backend', 'APIs and server-side applications', ['C#', 'ASP.NET Core', 'ASP.NET Core Web API', 'ASP.NET Core MVC', 'Entity Framework Core', 'LINQ', 'SignalR', 'REST APIs']],
-    ['Architecture', 'Structuring systems that stay changeable', ['Clean Architecture', 'N-Tier Architecture', 'Repository Pattern', 'Unit of Work', 'Specification Pattern', 'SOLID Principles', 'Dependency Injection']],
-    ['Databases', 'Modelling, migrating and caching data', ['PostgreSQL', 'SQL Server', 'Redis', 'EF Core Migrations', 'Database Design']],
-    ['Security', 'Authentication and authorization', ['JWT and refresh tokens', 'SSO (OpenID Connect)', 'RBAC', 'Permission-based authorization', 'BCrypt', 'Rate limiting']],
-    ['Testing', 'Automated checks for safe change', ['xUnit', 'Integration Testing', 'WebApplicationFactory', 'Testcontainers']],
-    ['DevOps and tools', 'Running and documenting services', ['Docker Compose', 'nginx', 'Git and GitHub', 'Swagger / OpenAPI', 'Postman', 'Visual Studio']],
-    ['Frontend', 'Clients for my APIs', ['React', 'Vite', 'Tailwind CSS', 'Capacitor (Android)', 'Razor', 'Bootstrap', 'HTML and CSS']],
-    ['Languages', 'Programming languages', ['C#', 'SQL', 'JavaScript', 'Python', 'C++']]
+    ['Backend Development', 'APIs and server-side applications', 'i-server', ['C#', 'ASP.NET Core', 'ASP.NET Core Web API', 'ASP.NET Core MVC', 'Entity Framework Core', 'LINQ', 'SignalR', 'REST APIs']],
+    ['Software Architecture', 'Structuring systems that stay changeable', 'i-layers', ['Clean Architecture', 'N-Tier Architecture', 'Repository Pattern', 'Unit of Work', 'Specification Pattern', 'SOLID Principles', 'Dependency Injection']],
+    ['Databases', 'Modelling, migrating and caching data', 'i-db', ['PostgreSQL', 'SQL Server', 'Redis', 'EF Core Migrations', 'Database Design']],
+    ['Security & Authentication', 'Authentication and authorization', 'i-shield', ['JWT and refresh tokens', 'SSO (OpenID Connect)', 'RBAC', 'Permission-based authorization', 'BCrypt', 'Rate limiting']],
+    ['Testing & Quality', 'Automated checks for safe change', 'i-flask', ['xUnit', 'Integration Testing', 'WebApplicationFactory', 'Testcontainers']],
+    ['DevOps & Tools', 'Running and documenting services', 'i-terminal', ['Docker Compose', 'nginx', 'Git and GitHub', 'Swagger / OpenAPI', 'Postman', 'Visual Studio']],
+    ['Frontend', 'Clients for my APIs', 'i-monitor', ['React', 'Vite', 'Tailwind CSS', 'Capacitor (Android)', 'Razor', 'Bootstrap', 'HTML and CSS']],
+    ['Languages', 'Programming languages', 'i-code', ['C#', 'SQL', 'JavaScript', 'Python', 'C++']]
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const grid = document.getElementById('skillGrid');
-  grid.innerHTML = skills.map(([h, d, list]) =>
-    `<div class="skill"><h3>${esc(h)}</h3><p>${esc(d)}</p><ul class="chips">${list.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+  document.getElementById('skillGrid').innerHTML = skills.map(([h, d, icon, list]) =>
+    `<div class="skill" data-reveal><span class="sic"><svg class="ic" aria-hidden="true"><use href="#${esc(icon)}"/></svg></span><h3>${esc(h)}</h3><p>${esc(d)}</p><ul class="chips">${list.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
 
   const menu = document.getElementById('menu');
   const toggle = document.getElementById('toggle');
@@ -866,6 +1084,18 @@ code{font-family:ui-monospace,"Cascadia Code","SF Mono",Consolas,monospace;font-
   const syncAuto = () => document.querySelectorAll('details.auto-open').forEach(d => { d.open = wide.matches; });
   syncAuto(); wide.addEventListener('change', syncAuto);
 
+  // section reveal (content stays visible without JS or with reduced motion)
+  const reveal = [...document.querySelectorAll('[data-reveal]')];
+  if (document.documentElement.classList.contains('anim') && 'IntersectionObserver' in window) {
+    const ro = new IntersectionObserver(entries => entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add('shown'); ro.unobserve(en.target); }
+    }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+    reveal.forEach(el => ro.observe(el));
+    addEventListener('beforeprint', () => reveal.forEach(el => el.classList.add('shown')));
+  } else {
+    reveal.forEach(el => el.classList.add('shown'));
+  }
+
   // projects carousel
   const car = document.getElementById('carousel');
   const track = document.getElementById('track');
@@ -878,18 +1108,18 @@ code{font-family:ui-monospace,"Cascadia Code","SF Mono",Consolas,monospace;font-
     car.style.setProperty('--dwell', DWELL / 1000 + 's');
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let idx = 0, timer = null, userPaused = reduce, hold = 0, visible = false;
-    dotsBox.innerHTML = slides.map((sl, i) => `<button type="button" aria-label="Show ${sl.querySelector('h3').textContent}"></button>`).join('');
+    dotsBox.innerHTML = slides.map(sl => `<button type="button" aria-label="Show ${esc(sl.querySelector('h3').textContent)}"></button>`).join('');
     const dots = [...dotsBox.children];
     const mark = () => {
       count.textContent = `${idx + 1} / ${slides.length}`;
       dots.forEach((d, i) => d.setAttribute('aria-current', String(i === idx)));
     };
+    const restartDots = () => { if (!car.classList.contains('playing')) return; car.classList.remove('playing'); void car.offsetWidth; car.classList.add('playing'); };
     const go = (i, smooth = true) => {
       idx = (i + slides.length) % slides.length;
       track.scrollTo({ left: slides[idx].offsetLeft - slides[0].offsetLeft, behavior: smooth && !reduce ? 'smooth' : 'auto' });
       mark(); restartDots();
     };
-    const restartDots = () => { if (!car.classList.contains('playing')) return; car.classList.remove('playing'); void car.offsetWidth; car.classList.add('playing'); };
     const canPlay = () => !userPaused && hold === 0 && visible && !document.hidden && !slides.some(sl => sl.querySelector('details[open]'));
     const sync = () => {
       clearInterval(timer); timer = null;
@@ -912,7 +1142,7 @@ code{font-family:ui-monospace,"Cascadia Code","SF Mono",Consolas,monospace;font-
     track.addEventListener('scroll', () => {
       clearTimeout(st);
       st = setTimeout(() => {
-        const i = Math.round((track.scrollLeft) / (slides[0].offsetWidth + 24));
+        const i = Math.round(track.scrollLeft / (slides[0].offsetWidth + 24));
         if (i !== idx && i >= 0 && i < slides.length) { idx = i; mark(); sync(); }
       }, 120);
     }, { passive: true });
